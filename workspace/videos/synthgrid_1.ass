@@ -1,0 +1,17 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Outfit,55,&H00FFFFFF,&H00FFFF00,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,10,10,135,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:14.40,0:00:36.59,Default,,0,0,0,,{\k1109}Verse {\k1109}1
+Dialogue: 0,0:00:40.50,0:01:02.69,Default,,0,0,0,,{\k277}Neon {\k277}barish {\k277}gir {\k277}rahi {\k277}hai {\k277}mere {\k277}shahr {\k277}par
+Dialogue: 0,0:01:06.60,0:01:28.78,Default,,0,0,0,,{\k277}Yaadon {\k277}ke {\k277}saye {\k277}hain {\k277}galyon {\k277}ke {\k277}mod {\k277}par
+Dialogue: 0,0:01:32.70,0:01:54.89,Default,,0,0,0,,{\k2218}Chorus
+Dialogue: 0,0:01:58.80,0:02:20.98,Default,,0,0,0,,{\k317}Ye {\k317}dil {\k317}toot {\k317}gaya, {\k317}dhuaan {\k317}uth {\k317}gaya
+Dialogue: 0,0:02:24.90,0:02:47.09,Default,,0,0,0,,{\k370}Neon {\k370}barish {\k370}mein {\k370}sab {\k370}beh {\k370}gaya

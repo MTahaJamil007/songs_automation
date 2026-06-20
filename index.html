@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en" class="dark h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SynthGrid | AI Music Command Center & Video Pipeline</title>
+  <!-- Google Fonts & Tailwind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f5ff',
+              500: '#3b82f6',
+              950: '#030712',
+            },
+            accent: {
+              cyan: '#06b6d4',
+              purple: '#8b5cf6',
+              pink: '#ec4899',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.6);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(139, 92, 246, 0.3);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(139, 92, 246, 0.6);
+    }
+
+    /* Glow Effects */
+    .glow-cyan {
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.15);
+    }
+    .glow-purple {
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.15);
+    }
+    .text-glow-accent {
+      text-shadow: 0 0 8px rgba(6, 182, 212, 0.4);
+    }
+    
+    /* Background Blur Blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.15;
+      z-index: 0;
+      pointer-events: none;
+    }
+    
+    /* Glassmorphism */
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card:hover {
+      background: rgba(30, 41, 59, 0.55);
+      border-color: rgba(139, 92, 246, 0.25);
+      transform: translateY(-2px);
+    }
+    
+    /* Active step highlight */
+    .step-active {
+      border-color: rgba(6, 182, 212, 0.5);
+      background: rgba(6, 182, 212, 0.05);
+    }
+  </style>
+</head>
+<body class="bg-[#030712] text-slate-100 font-sans h-full overflow-hidden flex flex-col relative select-none">
+
+  <!-- Background Decorative Blobs -->
+  <div class="blob w-96 h-96 bg-accent-purple top-10 left-10"></div>
+  <div class="blob w-96 h-96 bg-accent-cyan bottom-10 right-10"></div>
+  <div class="blob w-[30rem] h-[30rem] bg-accent-pink top-1/3 left-1/3 opacity-[0.08]"></div>
+
+  <!-- Header -->
+  <header class="h-16 border-b border-white/5 flex items-center justify-between px-6 z-10 glass-panel">
+    <div class="flex items-center space-x-3">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-accent-purple to-accent-cyan flex items-center justify-center shadow-lg shadow-accent-purple/20">
+        <i class="fa-solid fa-wave-square text-white text-base"></i>
+      </div>
+      <div>
+        <h1 class="font-display font-bold text-xl tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+          SynthGrid
+        </h1>
+        <p class="text-[10px] text-accent-cyan font-semibold tracking-widest uppercase">AI Video Pipeline</p>
+      </div>
+    </div>
+    
+    <!-- Backend Connection Indicator -->
+    <div class="flex items-center space-x-6">
+      <div id="api-status" class="flex items-center space-x-2 bg-slate-900/60 border border-red-500/20 px-3 py-1.5 rounded-full text-xs text-red-400 font-medium">
+        <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
+        <span id="api-status-text">Backend Offline</span>
+      </div>
+      
+      <!-- OS/Manual Helper Tip -->
+      <div class="hidden sm:flex items-center space-x-2 text-xs text-slate-400 bg-white/5 border border-white/5 px-3 py-1.5 rounded-lg">
+        <i class="fa-solid fa-folder-open text-accent-purple"></i>
+        <span>Hot Folder: <code class="text-accent-cyan font-mono text-[10px]">workspace/hotfolder</code></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="flex-1 flex overflow-hidden z-10">
+    
+    <!-- Sidebar: Project History -->
+    <aside class="w-80 border-r border-white/5 flex flex-col glass-panel flex-shrink-0">
+      
+      <!-- New Project Action -->
+      <div class="p-4 border-b border-white/5">
+        <button id="btn-new-project" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-accent-purple to-accent-cyan hover:from-accent-purple/90 hover:to-accent-cyan/90 text-white font-semibold text-sm flex items-center justify-center space-x-2 transition-all shadow-lg hover:shadow-accent-purple/10 duration-200 active:scale-[0.98]">
+          <i class="fa-solid fa-plus text-xs"></i>
+          <span>New Song Project</span>
+        </button>
+      </div>
+      
+      <!-- Search -->
+      <div class="px-4 py-3 border-b border-white/5">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
+          <input id="search-history" type="text" placeholder="Search projects..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-950/50 border border-white/5 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-accent-purple/40 focus:ring-1 focus:ring-accent-purple/40 transition-all">
+        </div>
+      </div>
+      
+      <!-- History List -->
+      <div id="project-list" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <!-- Rendered by JS -->
+        <div class="text-center text-xs text-slate-500 py-10">Loading projects...</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Stage -->
+    <main class="flex-1 flex flex-col overflow-y-auto p-6 lg:p-8 space-y-6">
+      
+      <!-- Disconnected Warning Banner -->
+      <div id="backend-warning" class="hidden bg-gradient-to-r from-red-950/40 to-amber-950/40 border border-red-500/20 p-4 rounded-2xl flex items-start space-x-3 glow-purple">
+        <i class="fa-solid fa-circle-exclamation text-red-400 text-lg mt-0.5"></i>
+        <div>
+          <h3 class="text-sm font-semibold text-red-200">Backend Server Offline</h3>
+          <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+            SynthGrid requires the FastAPI server to be running. Start it by executing: <code class="bg-black/40 text-accent-cyan px-1.5 py-0.5 rounded font-mono text-[10px]">py -m uvicorn main:app --reload</code> inside the <code class="text-slate-300 font-mono text-[10px]">backend</code> directory.
+          </p>
+        </div>
+      </div>
+
+      <!-- Welcome / Setup State -->
+      <section id="panel-setup" class="glass-panel rounded-2xl p-6 lg:p-8 relative overflow-hidden transition-all duration-300 border border-white/10 shadow-xl">
+        <div class="absolute -right-10 -top-10 w-40 h-40 bg-accent-cyan/10 rounded-full blur-2xl"></div>
+        
+        <div class="flex items-center space-x-3 mb-6">
+          <span class="w-8 h-8 rounded-lg bg-accent-cyan/15 border border-accent-cyan/30 flex items-center justify-center text-accent-cyan text-sm font-semibold">1</span>
+          <h2 class="font-display font-bold text-lg text-slate-200">Create New Song Project</h2>
+        </div>
+        
+        <form id="form-init-project" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="md:col-span-2 space-y-2">
+              <label for="topic_prompt" class="block text-xs font-semibold uppercase text-slate-400 tracking-wider">Song Topic & Mood Prompt</label>
+              <textarea id="topic_prompt" required rows="3" placeholder="Describe what the song is about, the emotional vibe, or specific lyrics you want incorporated (e.g. 'A melancholic Urdu Trap song about walking through neon city rains, reflecting on broken promises, synth-heavy background')." class="w-full p-4 rounded-xl bg-slate-950/50 border border-white/5 focus:outline-none focus:border-accent-cyan/50 focus:ring-1 focus:ring-accent-cyan/50 text-sm leading-relaxed text-slate-200 placeholder-slate-600 transition-all"></textarea>
+            </div>
+            
+            <div class="space-y-4">
+              <div class="space-y-2">
+                <label for="genre" class="block text-xs font-semibold uppercase text-slate-400 tracking-wider">Musical Genre</label>
+                <div class="relative">
+                  <select id="genre" class="w-full p-4 pr-10 rounded-xl bg-slate-950/50 border border-white/5 focus:outline-none focus:border-accent-cyan/50 focus:ring-1 focus:ring-accent-cyan/50 text-sm text-slate-200 appearance-none transition-all">
+                    <option value="Urdu Trap">Urdu Trap</option>
+                    <option value="Synthwave / Retro">Synthwave / Retro</option>
+                    <option value="Lo-Fi Hip-Hop">Lo-Fi Hip-Hop</option>
+                    <option value="Cyberpunk Industrial">Cyberpunk Industrial</option>
+                    <option value="Acoustic Folk Pop">Acoustic Folk Pop</option>
+                    <option value="Heavy Metal / Rock">Heavy Metal / Rock</option>
+                    <option value="Bollywood Dance Pop">Bollywood Dance Pop</option>
+                  </select>
+                  <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none text-xs"></i>
+                </div>
+              </div>
+              
+              <button type="submit" class="w-full py-4 px-5 rounded-xl bg-gradient-to-r from-accent-cyan to-accent-purple text-white font-bold text-sm tracking-wide uppercase transition-all duration-200 active:scale-[0.98] shadow-lg shadow-accent-cyan/10 flex items-center justify-center space-x-2">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>Initialize Studio</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Active Project Workspace (Split Screen) -->
+      <section id="panel-studio" class="hidden flex-1 grid grid-cols-1 xl:grid-cols-5 gap-6">
+        
+        <!-- Lyric Studio Column (Agent 1 vs Agent 2) -->
+        <div class="xl:col-span-3 flex flex-col space-y-6">
+          
+          <!-- Workspace Title Bar -->
+          <div class="flex items-center justify-between bg-white/5 border border-white/5 p-4 rounded-2xl">
+            <div class="flex items-center space-x-3">
+              <span id="active-project-genre-badge" class="px-2.5 py-1 rounded-md bg-accent-purple/10 border border-accent-purple/30 text-[10px] uppercase font-bold text-accent-purple tracking-wider">Urdu Trap</span>
+              <h3 id="active-project-title" class="font-display font-bold text-base text-slate-200">Loading Song title...</h3>
+            </div>
+            <div class="flex items-center space-x-2">
+              <span id="active-project-id-tag" class="text-xs text-slate-500 font-mono">ID: 0</span>
+            </div>
+          </div>
+
+          <!-- Lyrical Panel Wrapper -->
+          <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- Agent 1 Pane: Creative Draft -->
+            <div class="glass-panel rounded-2xl p-5 flex flex-col space-y-4 border border-white/5 relative">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                  <span class="w-6 h-6 rounded bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-500 text-xs font-bold">A1</span>
+                  <div>
+                    <h4 class="text-sm font-bold text-slate-300">Agent 1: Draft</h4>
+                    <p class="text-[9px] text-slate-500 font-semibold tracking-wider uppercase">Gemini 2.5 Flash</p>
+                  </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <button id="btn-draft" class="px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 font-semibold text-xs transition-all active:scale-[0.98] flex items-center space-x-1.5">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>Draft Lyrics</span>
+                  </button>
+                </div>
+              </div>
+              
+              <div class="flex-1 relative flex flex-col">
+                <!-- Loading Overlay -->
+                <div id="draft-loading" class="hidden absolute inset-0 bg-slate-950/80 backdrop-blur-sm rounded-xl flex flex-col items-center justify-center space-y-3 z-20">
+                  <div class="w-8 h-8 rounded-full border-2 border-amber-500 border-t-transparent animate-spin"></div>
+                  <p class="text-xs text-amber-400 font-medium">Orchestrating lyrics draft...</p>
+                </div>
+                
+                <textarea id="lyrics-draft-area" placeholder="Click 'Draft Lyrics' to let Agent 1 compose a raw creative song draft..." class="flex-1 w-full p-4 rounded-xl bg-slate-950/40 border border-white/5 focus:outline-none focus:border-amber-500/50 text-xs leading-relaxed text-slate-300 font-mono resize-none"></textarea>
+              </div>
+              
+              <div class="flex justify-end space-x-2">
+                <button id="btn-save-draft" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 font-medium text-xs transition-all flex items-center space-x-1">
+                  <i class="fa-regular fa-floppy-disk"></i>
+                  <span>Save Draft</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Agent 2 Pane: Structural Refine -->
+            <div class="glass-panel rounded-2xl p-5 flex flex-col space-y-4 border border-white/5 relative">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                  <span class="w-6 h-6 rounded bg-accent-purple/15 border border-accent-purple/30 flex items-center justify-center text-accent-purple text-xs font-bold">A2</span>
+                  <div>
+                    <h4 class="text-sm font-bold text-slate-300">Agent 2: Structure</h4>
+                    <p class="text-[9px] text-slate-500 font-semibold tracking-wider uppercase">Gemini 2.5 Pro</p>
+                  </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <button id="btn-refine" class="px-3 py-1.5 rounded-lg bg-accent-purple/20 border border-accent-purple/40 text-accent-purple hover:bg-accent-purple/30 font-semibold text-xs transition-all active:scale-[0.98] flex items-center space-x-1.5">
+                    <i class="fa-solid fa-sparkles"></i>
+                    <span>Refine & Align</span>
+                  </button>
+                </div>
+              </div>
+              
+              <div class="flex-1 relative flex flex-col">
+                <!-- Loading Overlay -->
+                <div id="refine-loading" class="hidden absolute inset-0 bg-slate-950/80 backdrop-blur-sm rounded-xl flex flex-col items-center justify-center space-y-3 z-20">
+                  <div class="w-8 h-8 rounded-full border-2 border-accent-purple border-t-transparent animate-spin"></div>
+                  <p class="text-xs text-accent-purple font-medium">Polishing poetic structures...</p>
+                </div>
+                
+                <textarea id="lyrics-refined-area" placeholder="Once draft is ready, click 'Refine & Align' to produce copy-paste-ready lyrics structured with bracket tags like [Verse] and [Chorus]..." class="flex-1 w-full p-4 rounded-xl bg-slate-950/40 border border-white/5 focus:outline-none focus:border-accent-purple/50 text-xs leading-relaxed text-slate-200 font-mono resize-none"></textarea>
+              </div>
+              
+              <div class="flex justify-between space-x-2">
+                <button id="btn-copy-lyrics" class="px-3 py-1.5 rounded-lg bg-slate-800 text-accent-cyan hover:bg-slate-700 font-semibold text-xs transition-all flex items-center space-x-1">
+                  <i class="fa-regular fa-copy"></i>
+                  <span id="copy-text">Copy Refined Lyrics</span>
+                </button>
+                <button id="btn-save-refined" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 font-medium text-xs transition-all flex items-center space-x-1">
+                  <i class="fa-regular fa-floppy-disk"></i>
+                  <span>Save Refined</span>
+                </button>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+
+        <!-- Render Engine Pipeline Sidebar (2 cols) -->
+        <div class="xl:col-span-2 flex flex-col space-y-6">
+          
+          <!-- Instructions Card -->
+          <div class="bg-gradient-to-r from-accent-purple/10 to-accent-cyan/10 border border-accent-purple/15 p-5 rounded-2xl space-y-3">
+            <h4 class="text-sm font-bold text-slate-200 flex items-center space-x-2">
+              <i class="fa-solid fa-circle-question text-accent-cyan"></i>
+              <span>Next Steps Strategy</span>
+            </h4>
+            <ol class="text-xs text-slate-300 space-y-2 list-decimal list-inside leading-relaxed">
+              <li>Click <strong class="text-accent-cyan">Copy Refined Lyrics</strong>.</li>
+              <li>Paste them into your music site (Suno, Udio, etc.).</li>
+              <li>Generate and download the final song file (MP3 or WAV).</li>
+              <li>Rename the audio file to <code class="bg-slate-950 px-1 py-0.5 rounded text-accent-pink font-semibold font-mono text-[10px]">synthgrid_PROJECTID.mp3</code> OR simply place the downloaded file into the <strong class="text-accent-purple">workspace/hotfolder/</strong>.</li>
+            </ol>
+          </div>
+
+          <!-- Video Engine Pipeline Status -->
+          <div class="glass-panel rounded-2xl p-5 border border-white/5 flex-1 flex flex-col">
+            <div class="flex items-center space-x-2 mb-4">
+              <span class="w-8 h-8 rounded-lg bg-accent-purple/15 border border-accent-purple/30 flex items-center justify-center text-accent-purple text-sm font-semibold">3</span>
+              <h3 class="font-display font-bold text-base text-slate-200">Video Render Engine</h3>
+            </div>
+            
+            <!-- Render Pipeline Flow -->
+            <div class="flex-1 flex flex-col justify-center py-4">
+              
+              <!-- State: Audio Pending -->
+              <div id="state-audio-pending" class="hidden flex flex-col items-center justify-center text-center space-y-4 py-8">
+                <div class="w-16 h-16 rounded-full bg-slate-950/60 border border-dashed border-slate-700 flex items-center justify-center relative">
+                  <i class="fa-solid fa-music text-slate-500 text-2xl animate-pulse"></i>
+                  <span class="absolute top-0 right-0 flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-cyan opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-accent-cyan"></span>
+                  </span>
+                </div>
+                <div>
+                  <h5 class="text-sm font-bold text-slate-300">Listening for Audio Track...</h5>
+                  <p class="text-xs text-slate-500 mt-1 max-w-[250px] mx-auto leading-relaxed">
+                    Drop your audio inside the hot folder, or download it as <span class="font-mono text-accent-cyan">synthgrid_<span class="active-project-id-placeholder">0</span>.mp3</span>.
+                  </p>
+                </div>
+              </div>
+
+              <!-- State: Video Processing -->
+              <div id="state-video-processing" class="hidden space-y-5 px-4 py-4">
+                <div class="flex items-center space-x-3 bg-accent-purple/10 border border-accent-purple/20 p-3 rounded-xl">
+                  <div class="w-6 h-6 border-2 border-accent-purple border-t-transparent animate-spin rounded-full"></div>
+                  <div class="text-xs text-accent-purple font-semibold">Watchdog has locked file and started compiling...</div>
+                </div>
+                
+                <!-- Linear Steps -->
+                <div class="space-y-4 relative pl-4 border-l border-white/5">
+                  <div class="flex items-start space-x-3 text-xs text-slate-300">
+                    <div class="w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-500/50 flex items-center justify-center flex-shrink-0 mt-0.5 text-emerald-400 text-[10px]"><i class="fa-solid fa-check"></i></div>
+                    <div>
+                      <h6 class="font-semibold text-emerald-400">Audio Track Loaded</h6>
+                      <p class="text-[10px] text-slate-500 mt-0.5" id="audio-filename-display">audio_track.mp3</p>
+                    </div>
+                  </div>
+                  
+                  <div class="flex items-start space-x-3 text-xs text-slate-300">
+                    <div class="w-5 h-5 rounded-full bg-slate-900 border border-white/5 flex items-center justify-center flex-shrink-0 mt-0.5 text-slate-500 text-[10px] animate-pulse" id="step-bg-icon"><i class="fa-solid fa-circle-notch animate-spin"></i></div>
+                    <div>
+                      <h6 class="font-semibold" id="step-bg-title">Generating Background Art</h6>
+                      <p class="text-[10px] text-slate-500 mt-0.5" id="step-bg-desc">Imaging landscape with Imagen...</p>
+                    </div>
+                  </div>
+                  
+                  <div class="flex items-start space-x-3 text-xs text-slate-300">
+                    <div class="w-5 h-5 rounded-full bg-slate-900 border border-white/5 flex items-center justify-center flex-shrink-0 mt-0.5 text-slate-500 text-[10px]" id="step-align-icon"><i class="fa-solid fa-ellipsis"></i></div>
+                    <div>
+                      <h6 class="font-semibold text-slate-400" id="step-align-title">High-Precision Transcription</h6>
+                      <p class="text-[10px] text-slate-500 mt-0.5" id="step-align-desc">Aligning lyrics phonemes...</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start space-x-3 text-xs text-slate-300">
+                    <div class="w-5 h-5 rounded-full bg-slate-900 border border-white/5 flex items-center justify-center flex-shrink-0 mt-0.5 text-slate-500 text-[10px]" id="step-ffmpeg-icon"><i class="fa-solid fa-ellipsis"></i></div>
+                    <div>
+                      <h6 class="font-semibold text-slate-400" id="step-ffmpeg-title">FFmpeg Multiplex Render</h6>
+                      <p class="text-[10px] text-slate-500 mt-0.5" id="step-ffmpeg-desc">Baking visuals, audio, & karaoke ASS...</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- State: Completed (Video Player) -->
+              <div id="state-completed" class="hidden flex-1 flex flex-col space-y-4">
+                <div class="relative aspect-video rounded-xl bg-black border border-white/5 overflow-hidden shadow-inner group">
+                  <!-- HTML5 Video Player -->
+                  <video id="video-preview-player" controls class="w-full h-full object-contain">
+                    <source src="" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                
+                <div class="flex flex-col space-y-3">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="text-emerald-400 font-semibold flex items-center space-x-1">
+                      <i class="fa-solid fa-circle-check"></i>
+                      <span>Render Complete</span>
+                    </span>
+                    <a id="btn-download-video" href="#" download class="text-accent-cyan hover:underline font-semibold flex items-center space-x-1">
+                      <i class="fa-solid fa-download"></i>
+                      <span>Download MP4</span>
+                    </a>
+                  </div>
+                  
+                  <div class="bg-slate-950/60 p-3 rounded-lg border border-white/5 space-y-1">
+                    <div class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Video Path</div>
+                    <div class="text-xs font-mono text-slate-300 truncate" id="video-path-display">workspace/videos/output.mp4</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- State: Failed -->
+              <div id="state-failed" class="hidden bg-red-950/20 border border-red-500/20 p-4 rounded-xl space-y-3">
+                <div class="flex items-center space-x-2 text-red-400">
+                  <i class="fa-solid fa-triangle-exclamation"></i>
+                  <span class="text-sm font-bold">Pipeline Process Failed</span>
+                </div>
+                <div class="max-h-36 overflow-y-auto bg-black/40 p-3 rounded-lg border border-red-500/10 text-[11px] font-mono text-red-300 leading-relaxed" id="error-log-display">
+                  No error details recorded.
+                </div>
+                <button id="btn-reset-project" class="w-full py-2.5 rounded-lg bg-red-500/10 border border-red-500/20 hover:bg-red-500/20 text-red-400 font-bold text-xs uppercase tracking-wider transition-all">
+                  Reset & Retry Pipeline
+                </button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- JavaScript logic -->
+  <script>
+    const API_URL = 'http://localhost:8000';
+    let projects = [];
+    let activeProjectId = null;
+    let pollInterval = null;
+
+    // Elements
+    const apiStatusEl = document.getElementById('api-status');
+    const apiStatusTextEl = document.getElementById('api-status-text');
+    const backendWarningEl = document.getElementById('backend-warning');
+    const projectListEl = document.getElementById('project-list');
+    
+    // Panel Elements
+    const panelSetupEl = document.getElementById('panel-setup');
+    const panelStudioEl = document.getElementById('panel-studio');
+    
+    // Forms/Inputs
+    const formInitProject = document.getElementById('form-init-project');
+    const inputTopicPrompt = document.getElementById('topic_prompt');
+    const selectGenre = document.getElementById('genre');
+    const btnNewProject = document.getElementById('btn-new-project');
+    const searchHistory = document.getElementById('search-history');
+    
+    // Workspace Elements
+    const activeProjectTitle = document.getElementById('active-project-title');
+    const activeProjectGenreBadge = document.getElementById('active-project-genre-badge');
+    const activeProjectIdTag = document.getElementById('active-project-id-tag');
+    const lyricsDraftArea = document.getElementById('lyrics-draft-area');
+    const lyricsRefinedArea = document.getElementById('lyrics-refined-area');
+    const activeIdPlaceholders = document.querySelectorAll('.active-project-id-placeholder');
+    
+    // Loading indicator overlays
+    const draftLoading = document.getElementById('draft-loading');
+    const refineLoading = document.getElementById('refine-loading');
+
+    // Buttons
+    const btnDraft = document.getElementById('btn-draft');
+    const btnRefine = document.getElementById('btn-refine');
+    const btnSaveDraft = document.getElementById('btn-save-draft');
+    const btnSaveRefined = document.getElementById('btn-save-refined');
+    const btnCopyLyrics = document.getElementById('btn-copy-lyrics');
+    const btnResetProject = document.getElementById('btn-reset-project');
+    
+    // Watcher Status Elements
+    const stateAudioPending = document.getElementById('state-audio-pending');
+    const stateVideoProcessing = document.getElementById('state-video-processing');
+    const stateCompleted = document.getElementById('state-completed');
+    const stateFailed = document.getElementById('state-failed');
+    
+    const audioFilenameDisplay = document.getElementById('audio-filename-display');
+    const errorLogDisplay = document.getElementById('error-log-display');
+    const videoPreviewPlayer = document.getElementById('video-preview-player');
+    const btnDownloadVideo = document.getElementById('btn-download-video');
+    const videoPathDisplay = document.getElementById('video-path-display');
+    
+    // Step items in rendering process
+    const stepBgIcon = document.getElementById('step-bg-icon');
+    const stepBgTitle = document.getElementById('step-bg-title');
+    const stepBgDesc = document.getElementById('step-bg-desc');
+    
+    const stepAlignIcon = document.getElementById('step-align-icon');
+    const stepAlignTitle = document.getElementById('step-align-title');
+    const stepAlignDesc = document.getElementById('step-align-desc');
+    
+    const stepFfmpegIcon = document.getElementById('step-ffmpeg-icon');
+    const stepFfmpegTitle = document.getElementById('step-ffmpeg-title');
+    const stepFfmpegDesc = document.getElementById('step-ffmpeg-desc');
+
+    // Startup Checks
+    async function checkBackendHealth() {
+      try {
+        const res = await fetch(`${API_URL}/api/health`);
+        const data = await res.json();
+        if (res.ok) {
+          apiStatusEl.className = 'flex items-center space-x-2 bg-slate-900/60 border border-emerald-500/20 px-3 py-1.5 rounded-full text-xs text-emerald-400 font-medium';
+          apiStatusTextEl.innerText = data.api_key_configured ? 'Backend Online & API Linked' : 'Backend Online (No Key)';
+          backendWarningEl.classList.add('hidden');
+          return true;
+        }
+      } catch (err) {
+        apiStatusEl.className = 'flex items-center space-x-2 bg-slate-900/60 border border-red-500/20 px-3 py-1.5 rounded-full text-xs text-red-400 font-medium';
+        apiStatusTextEl.innerText = 'Backend Offline';
+        backendWarningEl.classList.remove('hidden');
+      }
+      return false;
+    }
+
+    // Refresh Sidebar History
+    async function loadProjects() {
+      try {
+        const res = await fetch(`${API_URL}/api/projects`);
+        if (res.ok) {
+          projects = await res.json();
+          renderProjectList(projects);
+        }
+      } catch (err) {
+        console.error("Failed to load projects list", err);
+      }
+    }
+
+    // Filter projects
+    searchHistory.addEventListener('input', () => {
+      const q = searchHistory.value.toLowerCase();
+      const filtered = projects.filter(p => 
+        p.title.toLowerCase().includes(q) || 
+        p.genre.toLowerCase().includes(q) || 
+        p.topic_prompt.toLowerCase().includes(q)
+      );
+      renderProjectList(filtered);
+    });
+
+    // Render projects list in sidebar
+    function renderProjectList(projectArray) {
+      if (projectArray.length === 0) {
+        projectListEl.innerHTML = `
+          <div class="text-center text-xs text-slate-500 py-10">No projects found. Create one to begin.</div>
+        `;
+        return;
+      }
+      
+      projectListEl.innerHTML = projectArray.map(p => {
+        const isActive = p.id === activeProjectId;
+        
+        // Status Badge Style
+        let badgeColor = 'bg-slate-900 text-slate-400 border-white/5';
+        if (p.status === 'drafted') badgeColor = 'bg-amber-500/10 text-amber-400 border-amber-500/20';
+        else if (p.status === 'refined') badgeColor = 'bg-accent-purple/10 text-accent-purple border-accent-purple/20';
+        else if (p.status === 'audio_pending') badgeColor = 'bg-sky-500/10 text-sky-400 border-sky-500/20';
+        else if (p.status === 'video_processing') badgeColor = 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20 animate-pulse';
+        else if (p.status === 'completed') badgeColor = 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
+        else if (p.status === 'failed') badgeColor = 'bg-red-500/10 text-red-400 border-red-500/20';
+
+        const dateStr = new Date(p.created_at).toLocaleDateString(undefined, {month: 'short', day: 'numeric', hour: '2-digit', minute:'2-digit'});
+
+        return `
+          <div onclick="selectProject(${p.id})" class="p-3.5 rounded-xl cursor-pointer transition-all glass-card ${isActive ? 'border-accent-purple/50 bg-accent-purple/5 ring-1 ring-accent-purple/20' : ''}">
+            <div class="flex items-start justify-between space-x-2">
+              <h4 class="text-xs font-bold text-slate-200 truncate flex-1">${p.title}</h4>
+              <span class="text-[9px] px-1.5 py-0.5 font-bold uppercase rounded border ${badgeColor} flex-shrink-0">${p.status}</span>
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-slate-500 mt-2 font-medium">
+              <span>${p.genre}</span>
+              <span>${dateStr}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Load Project details into workspace
+    async function selectProject(projectId) {
+      activeProjectId = projectId;
+      
+      // Update active list highlighting
+      renderProjectList(projects);
+      
+      try {
+        const res = await fetch(`${API_URL}/api/projects/${projectId}`);
+        if (!res.ok) return;
+        const project = await res.json();
+        
+        // Populate fields
+        activeProjectTitle.innerText = project.title;
+        activeProjectGenreBadge.innerText = project.genre;
+        activeProjectIdTag.innerText = `ID: ${project.id}`;
+        
+        activeIdPlaceholders.forEach(el => el.innerText = project.id);
+        
+        lyricsDraftArea.value = project.draft_lyrics || '';
+        lyricsRefinedArea.value = project.final_lyrics || '';
+        
+        // Hide setups panel and show studio panel
+        panelSetupEl.classList.add('hidden');
+        panelStudioEl.classList.remove('hidden');
+        
+        // Update Video watcher engine step states
+        updateWatcherDisplayState(project);
+        
+        // Start Polling project details if in audio_pending or video_processing status
+        startStatusPolling(project);
+        
+      } catch (err) {
+        console.error("Error loading project details", err);
+      }
+    }
+
+    // Start Polling project details if needed
+    function startStatusPolling(project) {
+      if (pollInterval) clearInterval(pollInterval);
+      
+      if (project.status === 'audio_pending' || project.status === 'video_processing' || project.status.includes('generating') || project.status.includes('refining')) {
+        pollInterval = setInterval(async () => {
+          try {
+            const res = await fetch(`${API_URL}/api/projects/${project.id}`);
+            if (!res.ok) return;
+            const updated = await res.json();
+            
+            // Check if active project changed in between
+            if (activeProjectId !== updated.id) {
+              clearInterval(pollInterval);
+              return;
+            }
+            
+            // Update workspace fields if changed
+            if (updated.status !== project.status || updated.error_log !== project.error_log || updated.video_file_path !== project.video_file_path) {
+              updateWatcherDisplayState(updated);
+              loadProjects(); // reload list for badge updates
+              
+              // If status stabilizes, stop polling
+              if (updated.status === 'completed' || updated.status === 'failed' || updated.status === 'drafted' || updated.status === 'ideation') {
+                clearInterval(pollInterval);
+              }
+            }
+            project = updated;
+          } catch (e) {
+            console.error("Polling error", e);
+          }
+        }, 2000);
+      }
+    }
+
+    // Set Video Watched Pipeline UI Elements based on Project state
+    function updateWatcherDisplayState(project) {
+      // Hide all states first
+      stateAudioPending.classList.add('hidden');
+      stateVideoProcessing.classList.add('hidden');
+      stateCompleted.classList.add('hidden');
+      stateFailed.classList.add('hidden');
+      
+      // Update placeholders
+      activeIdPlaceholders.forEach(el => el.innerText = project.id);
+      
+      if (project.status === 'audio_pending') {
+        stateAudioPending.classList.remove('hidden');
+      } else if (project.status === 'video_processing') {
+        stateVideoProcessing.classList.remove('hidden');
+        audioFilenameDisplay.innerText = project.audio_file_path ? project.audio_file_path.split(/[\\/]/).pop() : 'Loading audio track...';
+        
+        // Dynamically style compilation steps based on processing logs or progress
+        updateProcessingSteps(project);
+      } else if (project.status === 'completed') {
+        stateCompleted.classList.remove('hidden');
+        
+        // Set up video preview player source
+        const filename = project.video_file_path.split(/[\\/]/).pop();
+        const videoSrc = `${API_URL}/workspace/videos/${filename}`;
+        
+        // Only load source if different to avoid restarting player
+        if (videoPreviewPlayer.src !== videoSrc) {
+          videoPreviewPlayer.src = videoSrc;
+          videoPreviewPlayer.load();
+        }
+        
+        btnDownloadVideo.href = videoSrc;
+        videoPathDisplay.innerText = project.video_file_path;
+      } else if (project.status === 'failed') {
+        stateFailed.classList.remove('hidden');
+        errorLogDisplay.innerText = project.error_log || 'Unknown pipeline failure.';
+      } else {
+        // ideation, drafted
+        stateAudioPending.classList.remove('hidden');
+      }
+    }
+
+    // Update the sub-steps UI elements within the compile flow
+    function updateProcessingSteps(project) {
+      const error = project.error_log || "";
+      
+      // Reset all steps to pending default state
+      resetStepItem(stepBgIcon, stepBgTitle, stepBgDesc, "Generating Background Art", "Imaging landscape with Imagen...");
+      resetStepItem(stepAlignIcon, stepAlignTitle, stepAlignDesc, "High-Precision Transcription", "Aligning lyrics phonemes...");
+      resetStepItem(stepFfmpegIcon, stepFfmpegTitle, stepFfmpegDesc, "FFmpeg Multiplex Render", "Baking visuals, audio, & karaoke ASS...");
+      
+      // Check progress via error log acting as a live status stream
+      if (error.includes("[1/4]") || error.includes("Completed background image")) {
+        setStepItemComplete(stepBgIcon, stepBgTitle, stepBgDesc, "Background Art Generated", "Saved to workspace/images/");
+        setStepItemRunning(stepAlignIcon, stepAlignTitle, stepAlignDesc, "Transcribing Audio", "Running WhisperX/Whisper alignment...");
+      } else if (error.includes("[2/4]") || error.includes("Completed lyrics transcription")) {
+        setStepItemComplete(stepBgIcon, stepBgTitle, stepBgDesc, "Background Art Generated", "Saved to workspace/images/");
+        setStepItemComplete(stepAlignIcon, stepAlignTitle, stepAlignDesc, "Lyrics Transcribed & Aligned", "Karaoke timestamps extracted.");
+        setStepItemRunning(stepFfmpegIcon, stepFfmpegTitle, stepFfmpegDesc, "FFmpeg Rendering", "Baking lyrics overlays and wave visualizer...");
+      } else {
+        // Initial state: image generating
+        setStepItemRunning(stepBgIcon, stepBgTitle, stepBgDesc, "Generating Background Art", "Calling Imagen model...");
+      }
+    }
+    
+    function resetStepItem(icon, title, desc, titleText, descText) {
+      icon.className = 'w-5 h-5 rounded-full bg-slate-900 border border-white/5 flex items-center justify-center flex-shrink-0 mt-0.5 text-slate-500 text-[10px]';
+      icon.innerHTML = '<i class="fa-solid fa-ellipsis"></i>';
+      title.className = 'font-semibold text-slate-400';
+      title.innerText = titleText;
+      desc.innerText = descText;
+    }
+    
+    function setStepItemRunning(icon, title, desc, titleText, descText) {
+      icon.className = 'w-5 h-5 rounded-full bg-accent-cyan/15 border border-accent-cyan/40 flex items-center justify-center flex-shrink-0 mt-0.5 text-accent-cyan text-[10px] animate-pulse';
+      icon.innerHTML = '<i class="fa-solid fa-circle-notch animate-spin"></i>';
+      title.className = 'font-semibold text-accent-cyan';
+      title.innerText = titleText;
+      desc.innerText = descText;
+    }
+    
+    function setStepItemComplete(icon, title, desc, titleText, descText) {
+      icon.className = 'w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-500/50 flex items-center justify-center flex-shrink-0 mt-0.5 text-emerald-400 text-[10px]';
+      icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+      title.className = 'font-semibold text-emerald-400';
+      title.innerText = titleText;
+      desc.innerText = descText;
+    }
+
+    // Initialize Project Form Submit
+    formInitProject.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const topic = inputTopicPrompt.value.trim();
+      const genre = selectGenre.value;
+      if (!topic) return;
+      
+      try {
+        const res = await fetch(`${API_URL}/api/projects`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ topic_prompt: topic, genre })
+        });
+        
+        if (res.ok) {
+          const project = await res.json();
+          activeProjectId = project.id;
+          inputTopicPrompt.value = ''; // clear form
+          await loadProjects();
+          await selectProject(project.id);
+        }
+      } catch (err) {
+        alert("Failed to initialize project: " + err);
+      }
+    });
+
+    // Reset Sidebar View (Create new project)
+    btnNewProject.addEventListener('click', () => {
+      activeProjectId = null;
+      renderProjectList(projects);
+      panelSetupEl.classList.remove('hidden');
+      panelStudioEl.classList.add('hidden');
+    });
+
+    // Call Agent 1: Draft Lyrics
+    btnDraft.addEventListener('click', async () => {
+      if (!activeProjectId) return;
+      draftLoading.classList.remove('hidden');
+      
+      try {
+        const res = await fetch(`${API_URL}/api/agent/draft`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ project_id: activeProjectId })
+        });
+        
+        if (res.ok) {
+          const data = await res.json();
+          lyricsDraftArea.value = data.draft_lyrics;
+          await loadProjects();
+          // Keep active view refreshed
+          const projRes = await fetch(`${API_URL}/api/projects/${activeProjectId}`);
+          if (projRes.ok) updateWatcherDisplayState(await projRes.json());
+        } else {
+          const errData = await res.json();
+          alert("Drafting failed: " + (errData.detail || "Unknown error"));
+          // reload active project state to show fail badge if saved
+          selectProject(activeProjectId);
+        }
+      } catch (err) {
+        alert("Drafting error: " + err);
+        selectProject(activeProjectId);
+      } finally {
+        draftLoading.classList.add('hidden');
+      }
+    });
+
+    // Save Draft manually
+    btnSaveDraft.addEventListener('click', async () => {
+      if (!activeProjectId) return;
+      const lyrics = lyricsDraftArea.value;
+      
+      try {
+        const res = await fetch(`${API_URL}/api/projects/${activeProjectId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ draft_lyrics: lyrics })
+        });
+        if (res.ok) {
+          alert("Draft lyrics saved locally.");
+          loadProjects();
+        }
+      } catch (err) {
+        alert("Save failed: " + err);
+      }
+    });
+
+    // Call Agent 2: Refine & Align
+    btnRefine.addEventListener('click', async () => {
+      if (!activeProjectId) return;
+      const draftText = lyricsDraftArea.value.trim();
+      if (!draftText) {
+        alert("Please generate or enter draft lyrics first.");
+        return;
+      }
+      
+      refineLoading.classList.remove('hidden');
+      
+      try {
+        const res = await fetch(`${API_URL}/api/agent/refine`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ project_id: activeProjectId, draft_lyrics: draftText })
+        });
+        
+        if (res.ok) {
+          const data = await res.json();
+          lyricsRefinedArea.value = data.final_lyrics;
+          activeProjectTitle.innerText = data.title;
+          
+          await loadProjects();
+          // Load project updates & start status polling
+          const updatedProjRes = await fetch(`${API_URL}/api/projects/${activeProjectId}`);
+          if (updatedProjRes.ok) {
+            const proj = await updatedProjRes.json();
+            updateWatcherDisplayState(proj);
+            startStatusPolling(proj);
+          }
+        } else {
+          const errData = await res.json();
+          alert("Refinement failed: " + (errData.detail || "Unknown error"));
+          selectProject(activeProjectId);
+        }
+      } catch (err) {
+        alert("Refinement error: " + err);
+        selectProject(activeProjectId);
+      } finally {
+        refineLoading.classList.add('hidden');
+      }
+    });
+
+    // Save Refined manually
+    btnSaveRefined.addEventListener('click', async () => {
+      if (!activeProjectId) return;
+      const lyrics = lyricsRefinedArea.value;
+      
+      try {
+        const res = await fetch(`${API_URL}/api/projects/${activeProjectId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ final_lyrics: lyrics })
+        });
+        if (res.ok) {
+          alert("Refined lyrics saved locally.");
+          loadProjects();
+        }
+      } catch (err) {
+        alert("Save failed: " + err);
+      }
+    });
+
+    // Copy Refined Lyrics to Clipboard
+    btnCopyLyrics.addEventListener('click', () => {
+      const text = lyricsRefinedArea.value;
+      if (!text) return;
+      
+      navigator.clipboard.writeText(text).then(() => {
+        const copyTextSpan = document.getElementById('copy-text');
+        copyTextSpan.innerText = 'Copied!';
+        setTimeout(() => {
+          copyTextSpan.innerText = 'Copy Refined Lyrics';
+        }, 2000);
+      }).catch(err => {
+        alert("Failed to copy text: " + err);
+      });
+    });
+
+    // Reset and retry project pipeline
+    async function handleReset() {
+      if (!activeProjectId) return;
+      if (!confirm("Are you sure you want to reset this pipeline and clear previous media paths?")) return;
+      
+      try {
+        const res = await fetch(`${API_URL}/api/projects/${activeProjectId}/reset`, {
+          method: 'POST'
+        });
+        if (res.ok) {
+          await loadProjects();
+          await selectProject(activeProjectId);
+        }
+      } catch (err) {
+        alert("Reset failed: " + err);
+      }
+    }
+    
+    btnResetProject.addEventListener('click', handleReset);
+
+    // Initializer
+    async function init() {
+      const isOnline = await checkBackendHealth();
+      if (isOnline) {
+        await loadProjects();
+      }
+      
+      // Auto reconnect loop
+      setInterval(async () => {
+        const wasOffline = backendWarningEl.classList.contains('hidden') === false;
+        const status = await checkBackendHealth();
+        if (status && wasOffline) {
+          await loadProjects();
+          if (activeProjectId) selectProject(activeProjectId);
+        }
+      }, 5000);
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
