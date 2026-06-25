@@ -1,0 +1,8 @@
+watchdog
+faster-whisper
+ffmpeg-python
+pillow
+requests
+python-dotenv
+plyer
+google-genai

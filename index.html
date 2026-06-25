@@ -255,7 +255,7 @@
                 <div class="flex items-center space-x-2">
                   <button id="btn-draft" class="px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 font-semibold text-xs transition-all active:scale-[0.98] flex items-center space-x-1.5">
                     <i class="fa-solid fa-bolt"></i>
-                    <span>Draft Lyrics</span>
+                    <span>Generate</span>
                   </button>
                 </div>
               </div>
@@ -267,7 +267,7 @@
                   <p class="text-xs text-amber-400 font-medium">Orchestrating lyrics draft...</p>
                 </div>
                 
-                <textarea id="lyrics-draft-area" placeholder="Click 'Draft Lyrics' to let Agent 1 compose a raw creative song draft..." class="flex-1 w-full p-4 rounded-xl bg-slate-950/40 border border-white/5 focus:outline-none focus:border-amber-500/50 text-xs leading-relaxed text-slate-300 font-mono resize-none"></textarea>
+                <textarea id="lyrics-draft-area" placeholder="Click 'Generate' to draft lyrics, refine the Lyria prompt, and create YouTube metadata..." class="flex-1 w-full p-4 rounded-xl bg-slate-950/40 border border-white/5 focus:outline-none focus:border-amber-500/50 text-xs leading-relaxed text-slate-300 font-mono resize-none"></textarea>
               </div>
               
               <div class="flex justify-end space-x-2">
@@ -289,7 +289,7 @@
                   </div>
                 </div>
                 <div class="flex items-center space-x-2">
-                  <button id="btn-refine" class="px-3 py-1.5 rounded-lg bg-accent-purple/20 border border-accent-purple/40 text-accent-purple hover:bg-accent-purple/30 font-semibold text-xs transition-all active:scale-[0.98] flex items-center space-x-1.5">
+                  <button id="btn-refine" class="hidden px-3 py-1.5 rounded-lg bg-accent-purple/20 border border-accent-purple/40 text-accent-purple hover:bg-accent-purple/30 font-semibold text-xs transition-all active:scale-[0.98] items-center space-x-1.5">
                     <i class="fa-solid fa-sparkles"></i>
                     <span>Refine & Align</span>
                   </button>
@@ -303,13 +303,13 @@
                   <p class="text-xs text-accent-purple font-medium">Polishing poetic structures...</p>
                 </div>
                 
-                <textarea id="lyrics-refined-area" placeholder="Once draft is ready, click 'Refine & Align' to produce copy-paste-ready lyrics structured with bracket tags like [Verse] and [Chorus]..." class="flex-1 w-full p-4 rounded-xl bg-slate-950/40 border border-white/5 focus:outline-none focus:border-accent-purple/50 text-xs leading-relaxed text-slate-200 font-mono resize-none"></textarea>
+                <textarea id="lyrics-refined-area" placeholder="The generated Lyria 3 prompt appears here with Style, Vocals, and Lyrics sections..." class="flex-1 w-full p-4 rounded-xl bg-slate-950/40 border border-white/5 focus:outline-none focus:border-accent-purple/50 text-xs leading-relaxed text-slate-200 font-mono resize-none"></textarea>
               </div>
               
               <div class="flex justify-between space-x-2">
                 <button id="btn-copy-lyrics" class="px-3 py-1.5 rounded-lg bg-slate-800 text-accent-cyan hover:bg-slate-700 font-semibold text-xs transition-all flex items-center space-x-1">
                   <i class="fa-regular fa-copy"></i>
-                  <span id="copy-text">Copy Refined Lyrics</span>
+                  <span id="copy-text">Copy Lyria Prompt</span>
                 </button>
                 <button id="btn-save-refined" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 font-medium text-xs transition-all flex items-center space-x-1">
                   <i class="fa-regular fa-floppy-disk"></i>
@@ -331,10 +331,10 @@
               <span>Next Steps Strategy</span>
             </h4>
             <ol class="text-xs text-slate-300 space-y-2 list-decimal list-inside leading-relaxed">
-              <li>Click <strong class="text-accent-cyan">Copy Refined Lyrics</strong>.</li>
-              <li>Paste them into your music site (Suno, Udio, etc.).</li>
+              <li>Click <strong class="text-accent-cyan">Copy Lyria Prompt</strong>.</li>
+              <li>Paste it into Google Gemini's Lyria 3 music tool.</li>
               <li>Generate and download the final song file (MP3 or WAV).</li>
-              <li>Rename the audio file to <code class="bg-slate-950 px-1 py-0.5 rounded text-accent-pink font-semibold font-mono text-[10px]">synthgrid_PROJECTID.mp3</code> OR simply place the downloaded file into the <strong class="text-accent-purple">workspace/hotfolder/</strong>.</li>
+              <li>Rename the audio file to <code class="bg-slate-950 px-1 py-0.5 rounded text-accent-pink font-semibold font-mono text-[10px]">synthgrid_PROJECTID_anything.mp3</code> OR simply place the downloaded file into the <strong class="text-accent-purple">workspace/hotfolder/</strong>.</li>
             </ol>
           </div>
 
@@ -386,7 +386,7 @@
                     <div class="w-5 h-5 rounded-full bg-slate-900 border border-white/5 flex items-center justify-center flex-shrink-0 mt-0.5 text-slate-500 text-[10px] animate-pulse" id="step-bg-icon"><i class="fa-solid fa-circle-notch animate-spin"></i></div>
                     <div>
                       <h6 class="font-semibold" id="step-bg-title">Generating Background Art</h6>
-                      <p class="text-[10px] text-slate-500 mt-0.5" id="step-bg-desc">Imaging landscape with Imagen...</p>
+                      <p class="text-[10px] text-slate-500 mt-0.5" id="step-bg-desc">Generating thumbnail/background...</p>
                     </div>
                   </div>
                   
@@ -394,7 +394,7 @@
                     <div class="w-5 h-5 rounded-full bg-slate-900 border border-white/5 flex items-center justify-center flex-shrink-0 mt-0.5 text-slate-500 text-[10px]" id="step-align-icon"><i class="fa-solid fa-ellipsis"></i></div>
                     <div>
                       <h6 class="font-semibold text-slate-400" id="step-align-title">High-Precision Transcription</h6>
-                      <p class="text-[10px] text-slate-500 mt-0.5" id="step-align-desc">Aligning lyrics phonemes...</p>
+                      <p class="text-[10px] text-slate-500 mt-0.5" id="step-align-desc">Running faster-whisper word timing...</p>
                     </div>
                   </div>
 
@@ -434,14 +434,21 @@
                     <div class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Video Path</div>
                     <div class="text-xs font-mono text-slate-300 truncate" id="video-path-display">workspace/videos/output.mp4</div>
                   </div>
+                  <div class="bg-emerald-950/20 p-3 rounded-lg border border-emerald-500/10 space-y-1">
+                    <div class="text-[10px] uppercase font-bold text-emerald-400 tracking-wider">Quality Gate</div>
+                    <pre class="text-[11px] text-emerald-100/80 whitespace-pre-wrap max-h-28 overflow-y-auto" id="quality-report-display">Passed</pre>
+                  </div>
+                  <div class="bg-amber-950/20 p-3 rounded-lg border border-amber-500/10 text-[11px] text-amber-200 leading-relaxed">
+                    Remember to set YouTube Studio's altered or synthetic content disclosure to Yes before publishing.
+                  </div>
                 </div>
               </div>
 
-              <!-- State: Failed -->
+              <!-- State: Failed / Needs Review -->
               <div id="state-failed" class="hidden bg-red-950/20 border border-red-500/20 p-4 rounded-xl space-y-3">
                 <div class="flex items-center space-x-2 text-red-400">
                   <i class="fa-solid fa-triangle-exclamation"></i>
-                  <span class="text-sm font-bold">Pipeline Process Failed</span>
+                  <span class="text-sm font-bold" id="failure-state-title">Pipeline Process Failed</span>
                 </div>
                 <div class="max-h-36 overflow-y-auto bg-black/40 p-3 rounded-lg border border-red-500/10 text-[11px] font-mono text-red-300 leading-relaxed" id="error-log-display">
                   No error details recorded.
@@ -515,6 +522,8 @@
     const videoPreviewPlayer = document.getElementById('video-preview-player');
     const btnDownloadVideo = document.getElementById('btn-download-video');
     const videoPathDisplay = document.getElementById('video-path-display');
+    const qualityReportDisplay = document.getElementById('quality-report-display');
+    const failureStateTitle = document.getElementById('failure-state-title');
     
     // Step items in rendering process
     const stepBgIcon = document.getElementById('step-bg-icon');
@@ -572,6 +581,39 @@
       renderProjectList(filtered);
     });
 
+    function parseJsonSafe(value) {
+      if (!value) return null;
+      try {
+        return typeof value === 'string' ? JSON.parse(value) : value;
+      } catch {
+        return null;
+      }
+    }
+
+    function projectStageLabel(project) {
+      const status = project.status || 'ideation';
+      const log = project.error_log || '';
+      if (log.includes('[1/3]')) return 'Drafting';
+      if (log.includes('[2/3]')) return 'Refining';
+      if (log.includes('[3/3]')) return 'Metadata';
+      if (log.includes('[1/6]')) return 'Audio ingest';
+      if (log.includes('[2/6]')) return 'Transcribing';
+      if (log.includes('[3/6]')) return 'Visuals';
+      if (log.includes('[4/6]')) return 'Rendering';
+      if (log.includes('[5/6]') || status === 'quality_review') return 'Quality gate';
+      if (status === 'audio_pending') return 'Waiting audio';
+      if (status === 'completed') return 'Completed';
+      if (status === 'needs_review') return 'Needs review';
+      if (status === 'failed') return 'Failed';
+      return status.replaceAll('_', ' ');
+    }
+
+    function fallbackBadge(project) {
+      const manifest = parseJsonSafe(project.background_manifest);
+      if (!manifest || !manifest.source || manifest.source === 'gemini') return '';
+      return '<span class="text-[9px] px-1.5 py-0.5 rounded border border-amber-500/20 bg-amber-500/10 text-amber-400 font-bold uppercase">Fallback art</span>';
+    }
+
     // Render projects list in sidebar
     function renderProjectList(projectArray) {
       if (projectArray.length === 0) {
@@ -589,11 +631,13 @@
         if (p.status === 'drafted') badgeColor = 'bg-amber-500/10 text-amber-400 border-amber-500/20';
         else if (p.status === 'refined') badgeColor = 'bg-accent-purple/10 text-accent-purple border-accent-purple/20';
         else if (p.status === 'audio_pending') badgeColor = 'bg-sky-500/10 text-sky-400 border-sky-500/20';
-        else if (p.status === 'video_processing') badgeColor = 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20 animate-pulse';
+        else if (p.status === 'video_processing' || p.status === 'quality_review') badgeColor = 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20 animate-pulse';
         else if (p.status === 'completed') badgeColor = 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
+        else if (p.status === 'needs_review') badgeColor = 'bg-amber-500/10 text-amber-400 border-amber-500/20';
         else if (p.status === 'failed') badgeColor = 'bg-red-500/10 text-red-400 border-red-500/20';
 
         const dateStr = new Date(p.created_at).toLocaleDateString(undefined, {month: 'short', day: 'numeric', hour: '2-digit', minute:'2-digit'});
+        const stageLabel = projectStageLabel(p);
 
         return `
           <div onclick="selectProject(${p.id})" class="p-3.5 rounded-xl cursor-pointer transition-all glass-card ${isActive ? 'border-accent-purple/50 bg-accent-purple/5 ring-1 ring-accent-purple/20' : ''}">
@@ -604,6 +648,10 @@
             <div class="flex items-center justify-between text-[10px] text-slate-500 mt-2 font-medium">
               <span>${p.genre}</span>
               <span>${dateStr}</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 mt-2">
+              <span class="text-[10px] text-slate-400 font-semibold truncate">${stageLabel}</span>
+              ${fallbackBadge(p)}
             </div>
           </div>
         `;
@@ -630,7 +678,7 @@
         activeIdPlaceholders.forEach(el => el.innerText = project.id);
         
         lyricsDraftArea.value = project.draft_lyrics || '';
-        lyricsRefinedArea.value = project.final_lyrics || '';
+        lyricsRefinedArea.value = project.lyria_prompt || project.final_lyrics || '';
         
         // Hide setups panel and show studio panel
         panelSetupEl.classList.add('hidden');
@@ -651,7 +699,7 @@
     function startStatusPolling(project) {
       if (pollInterval) clearInterval(pollInterval);
       
-      if (project.status === 'audio_pending' || project.status === 'video_processing' || project.status.includes('generating') || project.status.includes('refining')) {
+      if (project.status === 'audio_pending' || project.status === 'video_processing' || project.status === 'quality_review' || project.status.includes('generating') || project.status.includes('refining')) {
         pollInterval = setInterval(async () => {
           try {
             const res = await fetch(`${API_URL}/api/projects/${project.id}`);
@@ -670,7 +718,7 @@
               loadProjects(); // reload list for badge updates
               
               // If status stabilizes, stop polling
-              if (updated.status === 'completed' || updated.status === 'failed' || updated.status === 'drafted' || updated.status === 'ideation') {
+              if (updated.status === 'completed' || updated.status === 'failed' || updated.status === 'needs_review' || updated.status === 'drafted' || updated.status === 'ideation') {
                 clearInterval(pollInterval);
               }
             }
@@ -695,7 +743,7 @@
       
       if (project.status === 'audio_pending') {
         stateAudioPending.classList.remove('hidden');
-      } else if (project.status === 'video_processing') {
+      } else if (project.status === 'video_processing' || project.status === 'quality_review') {
         stateVideoProcessing.classList.remove('hidden');
         audioFilenameDisplay.innerText = project.audio_file_path ? project.audio_file_path.split(/[\\/]/).pop() : 'Loading audio track...';
         
@@ -716,9 +764,15 @@
         
         btnDownloadVideo.href = videoSrc;
         videoPathDisplay.innerText = project.video_file_path;
+        qualityReportDisplay.innerText = project.quality_gate_report || 'Passed';
       } else if (project.status === 'failed') {
         stateFailed.classList.remove('hidden');
+        failureStateTitle.innerText = 'Pipeline Process Failed';
         errorLogDisplay.innerText = project.error_log || 'Unknown pipeline failure.';
+      } else if (project.status === 'needs_review') {
+        stateFailed.classList.remove('hidden');
+        failureStateTitle.innerText = 'Render Needs Review';
+        errorLogDisplay.innerText = project.quality_gate_report || project.error_log || 'Quality gate failed without a recorded report.';
       } else {
         // ideation, drafted
         stateAudioPending.classList.remove('hidden');
@@ -730,21 +784,25 @@
       const error = project.error_log || "";
       
       // Reset all steps to pending default state
-      resetStepItem(stepBgIcon, stepBgTitle, stepBgDesc, "Generating Background Art", "Imaging landscape with Imagen...");
-      resetStepItem(stepAlignIcon, stepAlignTitle, stepAlignDesc, "High-Precision Transcription", "Aligning lyrics phonemes...");
+      resetStepItem(stepBgIcon, stepBgTitle, stepBgDesc, "Generating Thumbnail/Background", "Generating thumbnail and motion backdrop...");
+      resetStepItem(stepAlignIcon, stepAlignTitle, stepAlignDesc, "High-Precision Transcription", "Running faster-whisper word timing...");
       resetStepItem(stepFfmpegIcon, stepFfmpegTitle, stepFfmpegDesc, "FFmpeg Multiplex Render", "Baking visuals, audio, & karaoke ASS...");
       
       // Check progress via error log acting as a live status stream
-      if (error.includes("[1/4]") || error.includes("Completed background image")) {
-        setStepItemComplete(stepBgIcon, stepBgTitle, stepBgDesc, "Background Art Generated", "Saved to workspace/images/");
-        setStepItemRunning(stepAlignIcon, stepAlignTitle, stepAlignDesc, "Transcribing Audio", "Running WhisperX/Whisper alignment...");
-      } else if (error.includes("[2/4]") || error.includes("Completed lyrics transcription")) {
-        setStepItemComplete(stepBgIcon, stepBgTitle, stepBgDesc, "Background Art Generated", "Saved to workspace/images/");
-        setStepItemComplete(stepAlignIcon, stepAlignTitle, stepAlignDesc, "Lyrics Transcribed & Aligned", "Karaoke timestamps extracted.");
-        setStepItemRunning(stepFfmpegIcon, stepFfmpegTitle, stepFfmpegDesc, "FFmpeg Rendering", "Baking lyrics overlays and wave visualizer...");
+      if (error.includes("[5/6]") || project.status === 'quality_review') {
+        setStepItemComplete(stepBgIcon, stepBgTitle, stepBgDesc, "Visual Assets Ready", "Thumbnail and background manifest saved.");
+        setStepItemComplete(stepAlignIcon, stepAlignTitle, stepAlignDesc, "Lyrics Transcribed & Aligned", "Word-level timestamps cached.");
+        setStepItemRunning(stepFfmpegIcon, stepFfmpegTitle, stepFfmpegDesc, "Quality Gate Running", "Checking streams, duration, audio, and frames...");
+      } else if (error.includes("[4/6]")) {
+        setStepItemComplete(stepBgIcon, stepBgTitle, stepBgDesc, "Visual Assets Ready", "Thumbnail and background manifest saved.");
+        setStepItemComplete(stepAlignIcon, stepAlignTitle, stepAlignDesc, "Lyrics Transcribed & Aligned", "Word-level timestamps cached.");
+        setStepItemRunning(stepFfmpegIcon, stepFfmpegTitle, stepFfmpegDesc, "FFmpeg Rendering", "Baking subtitles and wave visualizer...");
+      } else if (error.includes("[3/6]") || error.includes("[2/6]")) {
+        setStepItemComplete(stepBgIcon, stepBgTitle, stepBgDesc, "Visual Assets Ready", "Saved to workspace/images/");
+        setStepItemRunning(stepAlignIcon, stepAlignTitle, stepAlignDesc, "Transcribing Audio", "Running faster-whisper CPU int8...");
       } else {
         // Initial state: image generating
-        setStepItemRunning(stepBgIcon, stepBgTitle, stepBgDesc, "Generating Background Art", "Calling Imagen model...");
+        setStepItemRunning(stepBgIcon, stepBgTitle, stepBgDesc, "Generating Thumbnail/Background", "Calling Gemini image model or local fallback...");
       }
     }
     
@@ -807,13 +865,14 @@
       panelStudioEl.classList.add('hidden');
     });
 
-    // Call Agent 1: Draft Lyrics
+    // Generate full agent chain: draft, refine, metadata
     btnDraft.addEventListener('click', async () => {
       if (!activeProjectId) return;
       draftLoading.classList.remove('hidden');
+      refineLoading.classList.remove('hidden');
       
       try {
-        const res = await fetch(`${API_URL}/api/agent/draft`, {
+        const res = await fetch(`${API_URL}/api/agent/generate`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ project_id: activeProjectId })
@@ -822,21 +881,26 @@
         if (res.ok) {
           const data = await res.json();
           lyricsDraftArea.value = data.draft_lyrics;
+          lyricsRefinedArea.value = data.lyria_prompt || data.final_lyrics || '';
+          activeProjectTitle.innerText = data.title || activeProjectTitle.innerText;
           await loadProjects();
-          // Keep active view refreshed
           const projRes = await fetch(`${API_URL}/api/projects/${activeProjectId}`);
-          if (projRes.ok) updateWatcherDisplayState(await projRes.json());
+          if (projRes.ok) {
+            const project = await projRes.json();
+            updateWatcherDisplayState(project);
+            startStatusPolling(project);
+          }
         } else {
           const errData = await res.json();
-          alert("Drafting failed: " + (errData.detail || "Unknown error"));
-          // reload active project state to show fail badge if saved
+          alert("Generation failed: " + (errData.detail || "Unknown error"));
           selectProject(activeProjectId);
         }
       } catch (err) {
-        alert("Drafting error: " + err);
+        alert("Generation error: " + err);
         selectProject(activeProjectId);
       } finally {
         draftLoading.classList.add('hidden');
+        refineLoading.classList.add('hidden');
       }
     });
 
@@ -933,7 +997,7 @@
         const copyTextSpan = document.getElementById('copy-text');
         copyTextSpan.innerText = 'Copied!';
         setTimeout(() => {
-          copyTextSpan.innerText = 'Copy Refined Lyrics';
+          copyTextSpan.innerText = 'Copy Lyria Prompt';
         }, 2000);
       }).catch(err => {
         alert("Failed to copy text: " + err);

@@ -2,8 +2,4 @@ fastapi
 uvicorn
 pydantic
 python-dotenv
-google-generativeai
-watchdog
-plyer
-pillow
-requests
+google-genai

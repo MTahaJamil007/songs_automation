@@ -1,0 +1,22 @@
+Backend
+cd C:\Projects\Youtube\songs_automation\backend
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements-backend.txt
+copy .env.template .env
+py -m uvicorn main:app --reload --port 8000
+
+
+
+Engine
+cd C:\Projects\Youtube\songs_automation\engine
+py -3.11 -m venv venv311
+.\venv311\Scripts\Activate.ps1
+pip install -r requirements-engine.txt
+
+
+
+Run the watcher
+cd C:\Projects\Youtube\songs_automation
+.\engine\venv311\Scripts\Activate.ps1
+py .\video_watcher.py

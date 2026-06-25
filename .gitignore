@@ -1,0 +1,42 @@
+**/.env
+__pycache__/
+*.pyc
+# ===== Secrets =====
+**/.env
+.env
+backend/.env
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Virtual environments (backend uses .venv, engine uses venv311)
+.venv/
+venv/
+venv311/
+env/
+ENV/
+
+# ===== Project runtime data (regenerated locally, not source) =====
+# Per-song working folders: audio, thumbnails, lyrics, rendered video.
+# These are large, machine-specific, and reproducible from the database + hotfolder inputs.
+workspace/
+
+# SQLite database (local state, not a source artifact)
+backend/synthgrid.db
+backend/synthgrid.db-journal
+backend/synthgrid.db-wal
+backend/synthgrid.db-shm
+
+# Logs
+*.log
+watcher.log
+
+# ===== OS / editor cruft =====
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

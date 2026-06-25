@@ -16,3 +16,276 @@
 2026-06-20 16:30:47,855 - SynthGrid-Watcher - [INFO] - Step 4/4: Compiling video using FFmpeg...
 2026-06-20 16:30:47,869 - SynthGrid-Watcher - [INFO] - Running FFmpeg command in C:\Projects\Youtube\songs_automation\workspace\videos: ffmpeg -y -loop 1 -i ..\images\synthgrid_1.png -i ..\audio\synthgrid_1.wav -filter_complex [1:a]showwaves=s=1920x220:mode=cline:colors=0x06b6d4@0.6:rate=30[vis];[0:v][vis]overlay=x=0:y=820:shortest=1[bg_vis];[bg_vis]ass=synthgrid_1.ass[outv] -map [outv] -map 1:a -c:a copy -c:v libx264 -preset ultrafast -crf 23 -pix_fmt yuv420p -shortest synthgrid_1.mp4
 2026-06-20 16:30:47,897 - SynthGrid-Watcher - [ERROR] - Watchdog pipeline error: [WinError 2] The system cannot find the file specified
+2026-06-20 16:58:39,429 - SynthGrid-Watcher - [INFO] - Loaded environment config from C:\Projects\Youtube\songs_automation\backend\.env
+2026-06-20 16:58:39,513 - SynthGrid-Watcher - [INFO] - --- SynthGrid Watchdog Daemon Starting ---
+2026-06-20 16:58:39,513 - SynthGrid-Watcher - [INFO] - Monitoring local hotfolder: C:\Projects\Youtube\songs_automation\workspace\hotfolder
+2026-06-20 16:58:39,514 - SynthGrid-Watcher - [INFO] - Monitoring designated system downloads folder: C:\Users\mtaha\Downloads\Video
+2026-06-20 16:58:39,517 - SynthGrid-Watcher - [INFO] - Watchdog engine started successfully. Waiting for files...
+2026-06-20 17:13:33,210 - SynthGrid-Watcher - [INFO] - Shutting down Watchdog engine...
+2026-06-20 17:13:38,969 - SynthGrid-Watcher - [INFO] - Loaded environment config from C:\Projects\Youtube\songs_automation\backend\.env
+2026-06-20 17:13:39,057 - SynthGrid-Watcher - [INFO] - --- SynthGrid Watchdog Daemon Starting ---
+2026-06-20 17:13:39,058 - SynthGrid-Watcher - [INFO] - Monitoring local hotfolder: C:\Projects\Youtube\songs_automation\workspace\hotfolder
+2026-06-20 17:13:39,059 - SynthGrid-Watcher - [INFO] - Monitoring designated system downloads folder: C:\Users\mtaha\Downloads\Video
+2026-06-20 17:13:39,064 - SynthGrid-Watcher - [INFO] - Watchdog engine started successfully. Waiting for files...
+2026-06-20 17:27:50,549 - SynthGrid-Watcher - [INFO] - Shutting down Watchdog engine...
+2026-06-20 17:28:10,004 - SynthGrid-Watcher - [INFO] - Loaded environment config from C:\Projects\Youtube\songs_automation\backend\.env
+2026-06-20 17:28:10,089 - SynthGrid-Watcher - [INFO] - --- SynthGrid Watchdog Daemon Starting ---
+2026-06-20 17:28:10,089 - SynthGrid-Watcher - [INFO] - Monitoring local hotfolder: C:\Projects\Youtube\songs_automation\workspace\hotfolder
+2026-06-20 17:28:10,090 - SynthGrid-Watcher - [INFO] - Monitoring designated system downloads folder: C:\Users\mtaha\Downloads\Video
+2026-06-20 17:28:10,096 - SynthGrid-Watcher - [INFO] - Watchdog engine started successfully. Waiting for files...
+2026-06-20 17:34:20,212 - SynthGrid-Watcher - [INFO] - New audio file detected: Asal_Gehna.mp3
+2026-06-20 17:34:21,213 - SynthGrid-Watcher - [INFO] - File size stabilized: Asal_Gehna.mp3 (4380854 bytes)
+2026-06-20 17:34:21,219 - SynthGrid-Watcher - [INFO] - No ID matched. Associating file with oldest pending project ID 2.
+2026-06-20 17:34:21,223 - SynthGrid-Watcher - [INFO] - === Starting SynthGrid Automation Pipeline for Project 2: 'Yaar Meri Dhaal' ===
+2026-06-20 17:34:21,224 - SynthGrid-Watcher - [INFO] - Moving file: C:\Users\mtaha\Downloads\Video\Asal_Gehna.mp3 -> C:\Projects\Youtube\songs_automation\workspace\audio\synthgrid_2.mp3
+2026-06-20 17:34:21,245 - SynthGrid-Watcher - [INFO] - Step 1/4: Background Image Generation...
+2026-06-20 17:34:23,924 - SynthGrid-Watcher - [INFO] - Calling Imagen API for prompt: A gorgeous, atmospheric cinematic widescreen 16:9 widescreen...
+2026-06-20 17:34:23,925 - SynthGrid-Watcher - [ERROR] - Imagen image generation failed: module 'google.generativeai' has no attribute 'ImageGenerationModel'. Falling back to gradient.
+2026-06-20 17:34:23,926 - SynthGrid-Watcher - [INFO] - Generating beautiful PIL fallback gradient background for genre: Urdu Trap
+2026-06-20 17:34:24,041 - SynthGrid-Watcher - [INFO] - PIL fallback gradient background saved to C:\Projects\Youtube\songs_automation\workspace\images\synthgrid_2.png
+2026-06-20 17:34:24,061 - SynthGrid-Watcher - [INFO] - Step 2/4: Transcription...
+2026-06-20 17:34:24,075 - SynthGrid-Watcher - [INFO] - Attempting WhisperX transcription...
+2026-06-20 17:34:24,078 - SynthGrid-Watcher - [WARNING] - WhisperX failed: No module named 'whisperx'. Trying standard Whisper...
+2026-06-20 17:34:24,080 - SynthGrid-Watcher - [WARNING] - Standard Whisper failed: No module named 'whisper'. Falling back to Heuristic Aligner.
+2026-06-20 17:34:24,082 - SynthGrid-Watcher - [INFO] - Running Heuristic time-division lyric aligner...
+2026-06-20 17:34:25,148 - SynthGrid-Watcher - [INFO] - Step 3/4: Writing subtitles ASS file...
+2026-06-20 17:34:25,152 - SynthGrid-Watcher - [INFO] - ASS file written: C:\Projects\Youtube\songs_automation\workspace\videos\synthgrid_2.ass
+2026-06-20 17:34:25,153 - SynthGrid-Watcher - [INFO] - Step 4/4: Compiling video using FFmpeg...
+2026-06-20 17:34:25,167 - SynthGrid-Watcher - [INFO] - Running FFmpeg command in C:\Projects\Youtube\songs_automation\workspace\videos: C:\Users\mtaha\Downloads\Compressed\ffmpeg-8.1.1-essentials_build\bin\ffmpeg.exe -y -loop 1 -i ..\images\synthgrid_2.png -i ..\audio\synthgrid_2.mp3 -filter_complex [1:a]showwaves=s=1920x220:mode=cline:colors=0x06b6d4@0.6:rate=30[vis];[0:v][vis]overlay=x=0:y=820:shortest=1[bg_vis];[bg_vis]ass=synthgrid_2.ass[outv] -map [outv] -map 1:a -c:a copy -c:v libx264 -preset ultrafast -crf 23 -pix_fmt yuv420p -shortest synthgrid_2.mp4
+2026-06-20 17:35:59,382 - SynthGrid-Watcher - [INFO] - Video compiled successfully: C:\Projects\Youtube\songs_automation\workspace\videos\synthgrid_2.mp4
+2026-06-20 17:35:59,401 - SynthGrid-Watcher - [INFO] - === Project 2 Render Complete! ===
+2026-06-20 17:35:59,730 - SynthGrid-Watcher - [INFO] - New audio file detected: Asal_Gehna.mp3
+2026-06-20 17:36:00,750 - SynthGrid-Watcher - [INFO] - File size stabilized: Asal_Gehna.mp3 (4380854 bytes)
+2026-06-20 17:36:00,793 - SynthGrid-Watcher - [WARNING] - No pending projects found to associate with file Asal_Gehna.mp3. Skipping.
+2026-06-20 23:54:48,850 - SynthGrid-Watcher - [INFO] - Shutting down Watchdog engine...
+2026-06-24 17:50:20,842 - SynthGrid-Watcher - [INFO] - Loaded environment config from C:\Projects\Youtube\songs_automation\backend\.env
+2026-06-24 17:50:37,569 - SynthGrid-Watcher - [INFO] - Loaded environment config from C:\Projects\Youtube\songs_automation\backend\.env
+2026-06-24 17:57:21,162 - SynthGrid-Watcher - [INFO] - Loaded environment config from C:\Projects\Youtube\songs_automation\backend\.env
+2026-06-24 19:05:19,061 - SynthGrid-Watcher - [INFO] - Loaded environment config from C:\Projects\Youtube\songs_automation\backend\.env
+2026-06-24 19:05:24,681 - SynthGrid-Watcher - [INFO] - Engine runtime validated. ffmpeg=C:\Users\mtaha\Downloads\Compressed\ffmpeg-8.1.1-essentials_build\bin\ffmpeg.exe ffprobe=C:\Users\mtaha\Downloads\Compressed\ffmpeg-8.1.1-essentials_build\bin\ffprobe.exe encoder=h264_nvenc
+2026-06-24 19:05:24,683 - SynthGrid-Watcher - [INFO] - Monitoring local hotfolder: C:\Projects\Youtube\songs_automation\workspace\hotfolder
+2026-06-24 19:05:24,689 - SynthGrid-Watcher - [INFO] - Monitoring designated downloads folder: C:\Users\mtaha\Downloads\Video
+2026-06-24 19:05:24,739 - SynthGrid-Watcher - [INFO] - Watchdog engine started successfully. Waiting for files...
+2026-06-24 19:17:25,246 - SynthGrid-Watcher - [INFO] - Shutting down Watchdog engine...
+2026-06-24 19:21:46,211 - SynthGrid-Watcher - [INFO] - Loaded environment config from C:\Projects\Youtube\songs_automation\backend\.env
+2026-06-24 19:21:46,421 - SynthGrid-Watcher - [CRITICAL] - watchdog is not installed in the Engine environment. Install engine/requirements-engine.txt.
+2026-06-24 19:22:49,534 - SynthGrid-Watcher - [INFO] - Loaded environment config from C:\Projects\Youtube\songs_automation\backend\.env
+2026-06-24 19:22:49,576 - SynthGrid-Watcher - [CRITICAL] - watchdog is not installed in the Engine environment. Install engine/requirements-engine.txt.
+2026-06-24 19:41:07,880 - SynthGrid-Watcher - [INFO] - Loaded environment config from C:\Projects\Youtube\songs_automation\backend\.env
+2026-06-24 19:41:08,072 - SynthGrid-Watcher - [CRITICAL] - ffmpeg not found - set FFMPEG_PATH in backend/.env to the folder containing ffmpeg.exe
+2026-06-24 19:41:12,914 - SynthGrid-Watcher - [INFO] - Loaded environment config from C:\Projects\Youtube\songs_automation\backend\.env
+2026-06-24 19:41:13,146 - SynthGrid-Watcher - [CRITICAL] - ffmpeg not found - set FFMPEG_PATH in backend/.env to the folder containing ffmpeg.exe
+2026-06-24 19:41:57,320 - SynthGrid-Watcher - [INFO] - Loaded environment config from C:\Projects\Youtube\songs_automation\backend\.env
+2026-06-24 19:41:57,588 - SynthGrid-Watcher - [CRITICAL] - ffmpeg not found - set FFMPEG_PATH in backend/.env to the folder containing ffmpeg.exe
+2026-06-24 19:50:39,107 - SynthGrid-Watcher - [INFO] - Loaded environment config from C:\Projects\Youtube\songs_automation\backend\.env
+2026-06-24 19:50:39,676 - SynthGrid-Watcher - [INFO] - Engine runtime validated. ffmpeg=C:\Users\mtaha\Downloads\Compressed\ffmpeg-8.1.1-essentials_build\bin\ffmpeg.exe ffprobe=C:\Users\mtaha\Downloads\Compressed\ffmpeg-8.1.1-essentials_build\bin\ffprobe.exe encoder=h264_nvenc
+2026-06-24 19:50:39,681 - SynthGrid-Watcher - [INFO] - Monitoring local hotfolder: C:\Projects\Youtube\songs_automation\workspace\hotfolder
+2026-06-24 19:50:39,683 - SynthGrid-Watcher - [INFO] - Monitoring designated downloads folder: C:\Users\mtaha\Downloads\Video
+2026-06-24 19:50:39,704 - SynthGrid-Watcher - [INFO] - Watchdog engine started successfully. Waiting for files...
+2026-06-24 20:39:49,652 - SynthGrid-Watcher - [INFO] - Loaded environment config from C:\Projects\Youtube\songs_automation\backend\.env
+2026-06-24 20:39:50,252 - SynthGrid-Watcher - [INFO] - Engine runtime validated. ffmpeg=C:\Users\mtaha\Downloads\Compressed\ffmpeg-8.1.1-essentials_build\bin\ffmpeg.exe ffprobe=C:\Users\mtaha\Downloads\Compressed\ffmpeg-8.1.1-essentials_build\bin\ffprobe.exe encoder=h264_nvenc
+2026-06-24 20:39:50,256 - SynthGrid-Watcher - [INFO] - Monitoring local hotfolder: C:\Projects\Youtube\songs_automation\workspace\hotfolder
+2026-06-24 20:39:50,262 - SynthGrid-Watcher - [INFO] - Monitoring designated downloads folder: C:\Users\mtaha\Downloads\Video
+2026-06-24 20:39:50,319 - SynthGrid-Watcher - [INFO] - Watchdog engine started successfully. Waiting for files...
+2026-06-24 20:51:08,687 - SynthGrid-Watcher - [INFO] - New audio file detected: Three_Stars_Now_Blaze.mp3
+2026-06-24 20:51:09,741 - SynthGrid-Watcher - [INFO] - === Starting SynthGrid pipeline for project 3: Heavy Metal / Rock Song #3 ===
+2026-06-24 20:51:28,727 - httpx - [INFO] - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-06-24 20:51:28,992 - httpx - [INFO] - HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-06-24 20:51:29,678 - httpx - [INFO] - HTTP Request: HEAD https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-06-24 20:51:29,681 - huggingface_hub.utils._http - [WARNING] - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-06-24 20:51:29,725 - httpx - [INFO] - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-small/536b0662742c02347bc0e980a01041f333bce120/config.json "HTTP/1.1 200 OK"
+2026-06-24 20:51:29,750 - httpx - [INFO] - HTTP Request: HEAD https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/model.bin "HTTP/1.1 302 Found"
+2026-06-24 20:51:29,792 - httpx - [INFO] - HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-small/536b0662742c02347bc0e980a01041f333bce120/config.json "HTTP/1.1 200 OK"
+2026-06-24 20:51:29,806 - httpx - [INFO] - HTTP Request: HEAD https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/vocabulary.txt "HTTP/1.1 307 Temporary Redirect"
+2026-06-24 20:51:29,881 - httpx - [INFO] - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-small/536b0662742c02347bc0e980a01041f333bce120/vocabulary.txt "HTTP/1.1 200 OK"
+2026-06-24 20:51:29,959 - httpx - [INFO] - HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-small/536b0662742c02347bc0e980a01041f333bce120/vocabulary.txt "HTTP/1.1 200 OK"
+2026-06-24 20:51:30,034 - httpx - [INFO] - HTTP Request: HEAD https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/tokenizer.json "HTTP/1.1 307 Temporary Redirect"
+2026-06-24 20:51:30,402 - httpx - [INFO] - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-small/536b0662742c02347bc0e980a01041f333bce120/tokenizer.json "HTTP/1.1 200 OK"
+2026-06-24 20:51:30,476 - httpx - [INFO] - HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-small/536b0662742c02347bc0e980a01041f333bce120/tokenizer.json "HTTP/1.1 200 OK"
+2026-06-24 21:45:54,197 - SynthGrid-Watcher - [INFO] - Shutting down Watchdog engine...
+2026-06-24 22:01:41,659 - SynthGrid-Watcher - [INFO] - Loaded environment config from C:\Projects\Youtube\songs_automation\backend\.env
+2026-06-24 22:01:45,480 - SynthGrid-Watcher - [INFO] - Engine runtime validated. ffmpeg=C:\Users\mtaha\Downloads\Compressed\ffmpeg-8.1.1-essentials_build\bin\ffmpeg.exe ffprobe=C:\Users\mtaha\Downloads\Compressed\ffmpeg-8.1.1-essentials_build\bin\ffprobe.exe encoder=h264_nvenc
+2026-06-24 22:01:45,482 - SynthGrid-Watcher - [INFO] - Monitoring local hotfolder: C:\Projects\Youtube\songs_automation\workspace\hotfolder
+2026-06-24 22:01:45,491 - SynthGrid-Watcher - [INFO] - Monitoring designated downloads folder: C:\Users\mtaha\Downloads\Video
+2026-06-24 22:01:45,577 - SynthGrid-Watcher - [INFO] - Watchdog engine started successfully. Waiting for files...
+2026-06-24 22:06:05,480 - SynthGrid-Watcher - [INFO] - New audio file detected: Upon_This_Sacred_Field.mp3
+2026-06-24 22:06:06,519 - SynthGrid-Watcher - [WARNING] - No pending projects found to associate with file Upon_This_Sacred_Field.mp3. Skipping.
+2026-06-24 22:23:59,966 - SynthGrid-Watcher - [INFO] - New audio file detected: A_Nation_s_Roar.mp3
+2026-06-24 22:24:01,020 - SynthGrid-Watcher - [INFO] - === Starting SynthGrid pipeline for project 4: Heavy Metal / Rock Song #4 ===
+2026-06-24 22:24:29,139 - httpx - [INFO] - HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-06-24 22:24:29,571 - httpx - [INFO] - HTTP Request: HEAD https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/model.bin "HTTP/1.1 302 Found"
+2026-06-24 22:24:29,576 - huggingface_hub.utils._http - [WARNING] - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-06-24 22:31:37,901 - faster_whisper - [INFO] - Processing audio with duration 02:59.540
+2026-06-24 22:31:40,481 - faster_whisper - [INFO] - VAD filter removed 02:17.428 of audio
+2026-06-24 22:31:56,318 - faster_whisper - [INFO] - Detected language 'en' with probability 0.97
+2026-06-24 22:33:09,831 - SynthGrid-Watcher - [ERROR] - Watchdog pipeline error: Command failed (4294967295): C:\Users\mtaha\Downloads\Compressed\ffmpeg-8.1.1-essentials_build\bin\ffmpeg.exe -y -loop 1 -i C:\Projects\Youtube\songs_automation\workspace\images\synthgrid_4.png -i C:\Projects\Youtube\songs_automation\workspace\audio\synthgrid_4.mp3 -filter_complex [0:v]scale=2200:-1,zoompan=z='min(zoom+0.0008,1.08)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps=30[bg];[1:a]showwaves=s=1920x220:mode=cline:colors=0x06b6d4@0.6:rate=30[vis];[bg][vis]overlay=x=0:y=820:shortest=1[bg_vis];[bg_vis]ass='C\:/Projects/Youtube/songs_automation/workspace/videos/synthgrid_4.ass'[outv] -map [outv] -map 1:a -c:a aac -b:a 192k -c:v h264_nvenc -pix_fmt yuv420p -shortest C:\Projects\Youtube\songs_automation\workspace\videos\synthgrid_4.mp4
+ffmpeg version 8.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 15.2.0 (Rev13, Built by MSYS2 project)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-cairo --enable-fontconfig --enable-iconv --enable-gnutls --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-zlib --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-sdl2 --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxvid --enable-libaom --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-openal --enable-libgme --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libtheora --enable-libvo-amrwbenc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-librubberband
+  libavutil      60. 26.101 / 60. 26.101
+  libavcodec     62. 28.101 / 62. 28.101
+  libavformat    62. 12.101 / 62. 12.101
+  libavdevice    62.  3.101 / 62.  3.101
+  libavfilter    11. 14.101 / 11. 14.101
+  libswscale      9.  5.101 /  9.  5.101
+  libswresample   6.  3.101 /  6.  3.101
+[Parsed_ass_4 @ 000001714e1d5d00] libass API version: 0x1704000
+[Parsed_ass_4 @ 000001714e1d5d00] libass source: commit: 0.17.4-27-g1cbba0a8818c83495114b3c2b5730410eecbdb2c
+[Parsed_ass_4 @ 000001714e1d5d00] Shaper: FriBidi 1.0.16 (SIMPLE) HarfBuzz-ng 14.2.0 (COMPLEX)
+[Parsed_ass_4 @ 000001714e1d5d00] Using font provider directwrite (with GDI)
+[Parsed_ass_4 @ 000001714e1d5d00] Added subtitle file: 'C:/Projects/Youtube/songs_automation/workspace/videos/synthgrid_4.ass' (2 styles, 18 events)
+Input #0, png_pipe, from 'C:\Projects\Youtube\songs_automation\workspace\images\synthgrid_4.png':
+  Duration: N/A, bitrate: N/A
+  Stream #0:0: Video: png, rgb24(pc, gbr/unknown/unknown), 1920x1080, 25 fps, 25 tbr, 25 tbn
+[in#1/mp3 @ 000001714e1d7bc0] Estimating duration from bitrate, this may be inaccurate
+Input #1, mp3, from 'C:\Projects\Youtube\songs_automation\workspace\audio\synthgrid_4.mp3':
+  Duration: 00:02:59.54, start: 0.000000, bitrate: 192 kb/s
+  Stream #1:0: Audio: mp3 (mp3float), 44100 Hz, stereo, fltp, 192 kb/s
+Stream mapping:
+  Stream #0:0 (png) -> scale:default
+  Stream #1:0 (mp3float) -> showwaves:default
+  ass:default -> Stream #0:0 (h264_nvenc)
+  Stream #1:0 -> #0:1 (mp3 (mp3float) -> aac (native))
+Press [q] to stop, [?] for help
+[Parsed_ass_4 @ 000001714e1d6280] libass API version: 0x1704000
+[Parsed_ass_4 @ 000001714e1d6280] libass source: commit: 0.17.4-27-g1cbba0a8818c83495114b3c2b5730410eecbdb2c
+[Parsed_ass_4 @ 000001714e1d6280] Shaper: FriBidi 1.0.16 (SIMPLE) HarfBuzz-ng 14.2.0 (COMPLEX)
+[Parsed_ass_4 @ 000001714e1d6280] Using font provider directwrite (with GDI)
+[Parsed_ass_4 @ 000001714e1d6280] Added subtitle file: 'C:/Projects/Youtube/songs_automation/workspace/videos/synthgrid_4.ass' (2 styles, 18 events)
+[h264_nvenc @ 000001714ffce540] Cannot load nvcuda.dll
+[vost#0:0/h264_nvenc @ 000001714fd1ec80] [enc:h264_nvenc @ 0000017150032180] Error while opening encoder - maybe incorrect parameters such as bit_rate, rate, width or height.
+[fc#0 @ 000001714e1d7240] Error sending frames to consumers: Operation not permitted
+[fc#0 @ 000001714e1d7240] Task finished with error code: -1 (Operation not permitted)
+[fc#0 @ 000001714e1d7240] Terminating thread with return code -1 (Operation not permitted)
+[vost#0:0/h264_nvenc @ 000001714fd1ec80] [enc:h264_nvenc @ 0000017150032180] Could not open encoder before EOF
+[vost#0:0/h264_nvenc @ 000001714fd1ec80] Task finished with error code: -22 (Invalid argument)
+[vost#0:0/h264_nvenc @ 000001714fd1ec80] Terminating thread with return code -22 (Invalid argument)
+[out#0/mp4 @ 000001714e1d6b00] Nothing was written into output file, because at least one of its streams received no packets.
+frame=    0 fps=0.0 q=0.0 Lsize=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:00.13    
+[aac @ 000001714e1ea0c0] Qavg: nan
+Conversion failed!
+
+2026-06-24 22:59:06,886 - SynthGrid-Watcher - [INFO] - New audio file detected: A_Nation_s_Roar.mp3
+2026-06-24 22:59:06,898 - SynthGrid-Watcher - [INFO] - Duplicate file event ignored before stabilization: C:\Users\mtaha\Downloads\Video\A_Nation_s_Roar.mp3
+2026-06-24 22:59:42,972 - SynthGrid-Watcher - [INFO] - New audio file detected: A_Nation's_Roar.mp3
+2026-06-24 22:59:44,119 - SynthGrid-Watcher - [WARNING] - No pending projects found to associate with file A_Nation's_Roar.mp3. Skipping.
+2026-06-24 23:00:39,946 - SynthGrid-Watcher - [INFO] - New audio file detected: A_Nation's_Roar_v2.mp3
+2026-06-24 23:00:40,985 - SynthGrid-Watcher - [WARNING] - No pending projects found to associate with file A_Nation's_Roar_v2.mp3. Skipping.
+2026-06-24 23:16:02,820 - SynthGrid-Watcher - [INFO] - New audio file detected: Sangre_y_Trueno.mp3
+2026-06-24 23:16:03,864 - SynthGrid-Watcher - [WARNING] - No pending projects found to associate with file Sangre_y_Trueno.mp3. Skipping.
+2026-06-24 23:41:33,121 - SynthGrid-Watcher - [INFO] - New audio file detected: Under_the_Southern_Cross.mp3
+2026-06-24 23:41:34,137 - SynthGrid-Watcher - [INFO] - === Starting SynthGrid pipeline for project 5: Argentina Our Sun Never Sets ===
+2026-06-24 23:41:35,136 - httpx - [INFO] - HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-06-24 23:41:57,519 - faster_whisper - [INFO] - Processing audio with duration 03:02.282
+2026-06-24 23:41:59,641 - faster_whisper - [INFO] - VAD filter removed 01:57.402 of audio
+2026-06-24 23:42:18,691 - faster_whisper - [INFO] - Detected language 'en' with probability 0.90
+2026-06-24 23:44:49,578 - SynthGrid-Watcher - [ERROR] - Watchdog pipeline error: Command failed (4294967295): C:\Users\mtaha\Downloads\Compressed\ffmpeg-8.1.1-essentials_build\bin\ffmpeg.exe -y -loop 1 -i C:\Projects\Youtube\songs_automation\workspace\images\synthgrid_5.png -i C:\Projects\Youtube\songs_automation\workspace\audio\synthgrid_5.mp3 -filter_complex [0:v]scale=2200:-1,zoompan=z='min(zoom+0.0008,1.08)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps=30[bg];[1:a]showwaves=s=1920x220:mode=cline:colors=0x06b6d4@0.6:rate=30[vis];[bg][vis]overlay=x=0:y=820:shortest=1[bg_vis];[bg_vis]ass='C\:/Projects/Youtube/songs_automation/workspace/videos/synthgrid_5.ass'[outv] -map [outv] -map 1:a -c:a aac -b:a 192k -c:v h264_nvenc -pix_fmt yuv420p -shortest C:\Projects\Youtube\songs_automation\workspace\videos\synthgrid_5.mp4
+ffmpeg version 8.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 15.2.0 (Rev13, Built by MSYS2 project)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-cairo --enable-fontconfig --enable-iconv --enable-gnutls --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-zlib --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-sdl2 --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxvid --enable-libaom --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-openal --enable-libgme --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libtheora --enable-libvo-amrwbenc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-librubberband
+  libavutil      60. 26.101 / 60. 26.101
+  libavcodec     62. 28.101 / 62. 28.101
+  libavformat    62. 12.101 / 62. 12.101
+  libavdevice    62.  3.101 / 62.  3.101
+  libavfilter    11. 14.101 / 11. 14.101
+  libswscale      9.  5.101 /  9.  5.101
+  libswresample   6.  3.101 /  6.  3.101
+[Parsed_ass_4 @ 000001dcf1997640] libass API version: 0x1704000
+[Parsed_ass_4 @ 000001dcf1997640] libass source: commit: 0.17.4-27-g1cbba0a8818c83495114b3c2b5730410eecbdb2c
+[Parsed_ass_4 @ 000001dcf1997640] Shaper: FriBidi 1.0.16 (SIMPLE) HarfBuzz-ng 14.2.0 (COMPLEX)
+[Parsed_ass_4 @ 000001dcf1997640] Using font provider directwrite (with GDI)
+[Parsed_ass_4 @ 000001dcf1997640] Added subtitle file: 'C:/Projects/Youtube/songs_automation/workspace/videos/synthgrid_5.ass' (2 styles, 30 events)
+Input #0, png_pipe, from 'C:\Projects\Youtube\songs_automation\workspace\images\synthgrid_5.png':
+  Duration: N/A, bitrate: N/A
+  Stream #0:0: Video: png, rgb24(pc, gbr/unknown/unknown), 1920x1080, 25 fps, 25 tbr, 25 tbn
+[in#1/mp3 @ 000001dcf3790a00] Estimating duration from bitrate, this may be inaccurate
+Input #1, mp3, from 'C:\Projects\Youtube\songs_automation\workspace\audio\synthgrid_5.mp3':
+  Duration: 00:03:02.28, start: 0.000000, bitrate: 192 kb/s
+  Stream #1:0: Audio: mp3 (mp3float), 44100 Hz, stereo, fltp, 192 kb/s
+Stream mapping:
+  Stream #0:0 (png) -> scale:default
+  Stream #1:0 (mp3float) -> showwaves:default
+  ass:default -> Stream #0:0 (h264_nvenc)
+  Stream #1:0 -> #0:1 (mp3 (mp3float) -> aac (native))
+Press [q] to stop, [?] for help
+[Parsed_ass_4 @ 000001dcf1997fc0] libass API version: 0x1704000
+[Parsed_ass_4 @ 000001dcf1997fc0] libass source: commit: 0.17.4-27-g1cbba0a8818c83495114b3c2b5730410eecbdb2c
+[Parsed_ass_4 @ 000001dcf1997fc0] Shaper: FriBidi 1.0.16 (SIMPLE) HarfBuzz-ng 14.2.0 (COMPLEX)
+[Parsed_ass_4 @ 000001dcf1997fc0] Using font provider directwrite (with GDI)
+[Parsed_ass_4 @ 000001dcf1997fc0] Added subtitle file: 'C:/Projects/Youtube/songs_automation/workspace/videos/synthgrid_5.ass' (2 styles, 30 events)
+[Parsed_ass_4 @ 000001dcf1997fc0] fontselect: (Outfit, 700, 0) -> Arial-BoldMT, 0, Arial-BoldMT
+[h264_nvenc @ 000001dcf19aa680] Cannot load nvcuda.dll
+[vost#0:0/h264_nvenc @ 000001dcf19ac640] [enc:h264_nvenc @ 000001dcf1e3f180] Error while opening encoder - maybe incorrect parameters such as bit_rate, rate, width or height.
+[fc#0 @ 000001dcf19993c0] Error sending frames to consumers: Operation not permitted
+[fc#0 @ 000001dcf19993c0] Task finished with error code: -1 (Operation not permitted)
+[fc#0 @ 000001dcf19993c0] Terminating thread with return code -1 (Operation not permitted)
+[vost#0:0/h264_nvenc @ 000001dcf19ac640] [enc:h264_nvenc @ 000001dcf1e3f180] Could not open encoder before EOF
+[vost#0:0/h264_nvenc @ 000001dcf19ac640] Task finished with error code: -22 (Invalid argument)
+[vost#0:0/h264_nvenc @ 000001dcf19ac640] Terminating thread with return code -22 (Invalid argument)
+[out#0/mp4 @ 000001dcf1997740] Nothing was written into output file, because at least one of its streams received no packets.
+frame=    0 fps=0.0 q=0.0 Lsize=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:00.25    
+[aac @ 000001dcf19cc340] Qavg: nan
+Conversion failed!
+
+2026-06-25 00:43:09,199 - SynthGrid-Watcher - [INFO] - Shutting down Watchdog engine...
+2026-06-25 10:40:31,226 - SynthGrid-Watcher - [INFO] - Loaded environment config from C:\Projects\Youtube\songs_automation\backend\.env
+2026-06-25 10:43:54,591 - SynthGrid-Watcher - [INFO] - Loaded environment config from C:\Projects\Youtube\songs_automation\backend\.env
+2026-06-25 10:49:40,708 - SynthGrid-Watcher - [INFO] - Loaded environment config from C:\Projects\Youtube\songs_automation\backend\.env
+2026-06-25 11:01:49,294 - SynthGrid-Watcher - [INFO] - Loaded environment config from C:\Projects\Youtube\songs_automation\backend\.env
+2026-06-25 11:01:52,717 - SynthGrid-Watcher - [INFO] - Hardware encoders are visible in ffmpeg, but CPU-safe libx264 remains the default.
+2026-06-25 11:01:52,720 - SynthGrid-Watcher - [INFO] - Engine runtime validated. ffmpeg=C:\Users\mtaha\Downloads\Compressed\ffmpeg-8.1.1-essentials_build\bin\ffmpeg.exe ffprobe=C:\Users\mtaha\Downloads\Compressed\ffmpeg-8.1.1-essentials_build\bin\ffprobe.exe encoder=libx264
+2026-06-25 11:01:52,786 - SynthGrid-Watcher - [INFO] - Monitoring local hotfolder: C:\Projects\Youtube\songs_automation\workspace\hotfolder
+2026-06-25 11:01:52,795 - SynthGrid-Watcher - [INFO] - Monitoring designated downloads folder: C:\Users\mtaha\Downloads\Video
+2026-06-25 11:01:52,851 - SynthGrid-Watcher - [INFO] - Watchdog engine started successfully. Waiting for files...
+2026-06-25 11:02:13,920 - httpx - [INFO] - HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-06-25 11:02:28,876 - faster_whisper - [INFO] - Processing audio with duration 03:03.458
+2026-06-25 11:02:32,842 - faster_whisper - [INFO] - VAD filter removed 03:01.026 of audio
+2026-06-25 11:02:35,338 - SynthGrid-Watcher - [ERROR] - transcribe stage failed: mkl_malloc: failed to allocate memory
+2026-06-25 11:04:49,286 - SynthGrid-Watcher - [INFO] - New audio file detected: Under_the_Southern_Cross.mp3
+2026-06-25 11:04:49,294 - SynthGrid-Watcher - [INFO] - Duplicate file event ignored before stabilization: C:\Users\mtaha\Downloads\Video\Under_the_Southern_Cross.mp3
+2026-06-25 11:17:17,116 - SynthGrid-Watcher - [INFO] - New audio file detected: Crown_of_Steel_and_Flame.mp3
+2026-06-25 11:17:19,609 - httpx - [INFO] - HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-06-25 11:17:28,581 - faster_whisper - [INFO] - Processing audio with duration 03:03.354
+2026-06-25 11:17:32,164 - faster_whisper - [INFO] - VAD filter removed 03:00.346 of audio
+2026-06-25 11:17:49,460 - faster_whisper - [INFO] - Detected language 'en' with probability 0.94
+2026-06-25 13:47:41,363 - SynthGrid-Watcher - [INFO] - Shutting down Watchdog engine...
+2026-06-25 14:18:12,759 - SynthGrid-Watcher - [INFO] - Loaded environment config from C:\Projects\Youtube\songs_automation\backend\.env
+2026-06-25 14:18:29,271 - SynthGrid-Watcher - [INFO] - Hardware encoders are visible in ffmpeg, but CPU-safe libx264 remains the default.
+2026-06-25 14:18:29,271 - SynthGrid-Watcher - [INFO] - Engine runtime validated. ffmpeg=C:\Users\mtaha\Downloads\Compressed\ffmpeg-8.1.1-essentials_build\bin\ffmpeg.exe ffprobe=C:\Users\mtaha\Downloads\Compressed\ffmpeg-8.1.1-essentials_build\bin\ffprobe.exe encoder=libx264
+2026-06-25 14:18:29,275 - SynthGrid-Watcher - [INFO] - Monitoring local hotfolder: C:\Projects\Youtube\songs_automation\workspace\hotfolder
+2026-06-25 14:18:29,277 - SynthGrid-Watcher - [INFO] - Monitoring designated downloads folder: C:\Users\mtaha\Downloads\Video
+2026-06-25 14:18:29,287 - SynthGrid-Watcher - [INFO] - Watchdog engine started successfully. Waiting for files...
+2026-06-25 14:39:42,723 - SynthGrid-Watcher - [INFO] - New audio file detected: Apna_Raaj.mp3
+2026-06-25 14:40:04,837 - httpx - [INFO] - HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-06-25 14:40:14,414 - SynthGrid-Watcher - [ERROR] - transcribe stage failed: mkl_malloc: failed to allocate memory
+2026-06-25 14:43:19,532 - SynthGrid-Watcher - [INFO] - New audio file detected: synthgrid_7.mp3
+2026-06-25 14:43:23,047 - httpx - [INFO] - HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-06-25 14:43:31,325 - faster_whisper - [INFO] - Processing audio with duration 02:52.591
+2026-06-25 14:43:42,609 - faster_whisper - [INFO] - Detected language 'hi' with probability 0.56
+2026-06-25 14:59:59,478 - google_genai.models - [INFO] - AFC is enabled with max remote calls: 10.
+2026-06-25 15:00:00,471 - httpx - [INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-06-25 15:00:00,476 - SynthGrid-Watcher - [WARNING] - Retryable Gemini error on attempt 1: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.5-flash-preview-image\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image\nPlease retry in 57.693870811s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '57s'}]}}
+2026-06-25 15:00:01,480 - google_genai.models - [INFO] - AFC is enabled with max remote calls: 10.
+2026-06-25 15:00:01,731 - httpx - [INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-06-25 15:00:01,739 - SynthGrid-Watcher - [WARNING] - Retryable Gemini error on attempt 2: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.5-flash-preview-image\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image\nPlease retry in 56.386271982s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '56s'}]}}
+2026-06-25 15:00:04,745 - google_genai.models - [INFO] - AFC is enabled with max remote calls: 10.
+2026-06-25 15:00:04,978 - httpx - [INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-06-25 15:00:04,980 - SynthGrid-Watcher - [WARNING] - Retryable Gemini error on attempt 3: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.5-flash-preview-image\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image\nPlease retry in 53.130028756s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-2.5-flash-preview-image', 'location': 'global'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.5-flash-preview-image', 'location': 'global'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '53s'}]}}
+2026-06-25 15:00:12,982 - google_genai.models - [INFO] - AFC is enabled with max remote calls: 10.
+2026-06-25 15:00:13,453 - httpx - [INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-06-25 15:22:12,364 - SynthGrid-Watcher - [INFO] - New audio file detected: My_Steady_Beam.mp3
+2026-06-25 15:22:14,442 - httpx - [INFO] - HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-06-25 15:22:28,551 - faster_whisper - [INFO] - Processing audio with duration 03:02.674
+2026-06-25 15:22:41,643 - faster_whisper - [INFO] - Detected language 'en' with probability 0.72
+2026-06-25 15:27:34,251 - google_genai.models - [INFO] - AFC is enabled with max remote calls: 10.
+2026-06-25 15:27:34,895 - httpx - [INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-06-25 15:27:34,900 - SynthGrid-Watcher - [WARNING] - Retryable Gemini error on attempt 1: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.5-flash-preview-image\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image\nPlease retry in 23.193884962s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '23s'}]}}
+2026-06-25 15:27:35,908 - google_genai.models - [INFO] - AFC is enabled with max remote calls: 10.
+2026-06-25 15:27:36,262 - httpx - [INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-06-25 15:27:36,266 - SynthGrid-Watcher - [WARNING] - Retryable Gemini error on attempt 2: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.5-flash-preview-image\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image\nPlease retry in 21.83316353s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '21s'}]}}
+2026-06-25 15:27:39,274 - google_genai.models - [INFO] - AFC is enabled with max remote calls: 10.
+2026-06-25 15:27:39,506 - httpx - [INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-06-25 15:27:39,508 - SynthGrid-Watcher - [WARNING] - Retryable Gemini error on attempt 3: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.5-flash-preview-image\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image\nPlease retry in 18.578121079s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}, {'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '18s'}]}}
+2026-06-25 15:27:47,517 - google_genai.models - [INFO] - AFC is enabled with max remote calls: 10.
+2026-06-25 15:27:48,979 - httpx - [INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-06-25 15:42:44,309 - SynthGrid-Watcher - [INFO] - Shutting down Watchdog engine...
