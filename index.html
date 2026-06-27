@@ -157,6 +157,7 @@
           <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
           <input id="search-history" type="text" placeholder="Search projects..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-950/50 border border-white/5 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-accent-purple/40 focus:ring-1 focus:ring-accent-purple/40 transition-all">
         </div>
+        <div id="sidebar-updated-label" class="mt-2 text-[10px] text-slate-500 font-medium">Updated just now</div>
       </div>
       
       <!-- History List -->
@@ -212,6 +213,21 @@
                   <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none text-xs"></i>
                 </div>
               </div>
+
+              <div class="space-y-2">
+                <label for="language" class="block text-xs font-semibold uppercase text-slate-400 tracking-wider">Language</label>
+                <div class="relative">
+                  <select id="language" class="w-full p-4 pr-10 rounded-xl bg-slate-950/50 border border-white/5 focus:outline-none focus:border-accent-cyan/50 focus:ring-1 focus:ring-accent-cyan/50 text-sm text-slate-200 appearance-none transition-all">
+                    <option value="">Auto-detect</option>
+                    <option value="en">English</option>
+                    <option value="ur">Urdu</option>
+                    <option value="hi">Hindi</option>
+                    <option value="pa">Punjabi</option>
+                    <option value="es">Spanish</option>
+                  </select>
+                  <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none text-xs"></i>
+                </div>
+              </div>
               
               <button type="submit" class="w-full py-4 px-5 rounded-xl bg-gradient-to-r from-accent-cyan to-accent-purple text-white font-bold text-sm tracking-wide uppercase transition-all duration-200 active:scale-[0.98] shadow-lg shadow-accent-cyan/10 flex items-center justify-center space-x-2">
                 <i class="fa-solid fa-wand-magic-sparkles"></i>
@@ -237,6 +253,23 @@
             <div class="flex items-center space-x-2">
               <span id="active-project-id-tag" class="text-xs text-slate-500 font-mono">ID: 0</span>
             </div>
+          </div>
+
+          <div class="flex items-center justify-between bg-white/5 border border-white/5 px-4 py-3 rounded-2xl">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Thumbnail</span>
+              <span id="thumbnail-mode-pill" class="text-[10px] px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-slate-300 font-semibold">Gemini</span>
+              <span class="text-[10px] text-slate-500">File:</span>
+              <span id="thumbnail-filename-display" class="font-mono text-[10px] text-accent-cyan">manual_thumbnail.png</span>
+              <button id="btn-copy-thumbnail-name" class="text-[10px] px-2 py-1 rounded bg-accent-cyan/10 border border-accent-cyan/20 text-accent-cyan font-semibold flex items-center gap-1">
+                <i class="fa-solid fa-copy"></i>
+                <span id="thumbnail-copy-text">Copy Name</span>
+              </button>
+            </div>
+            <button id="btn-toggle-thumbnail-mode" class="text-[10px] px-3 py-1.5 rounded-lg bg-slate-900 border border-white/5 text-slate-200 font-semibold flex items-center gap-1">
+              <i class="fa-regular fa-image"></i>
+              <span id="thumbnail-mode-button-text">Use Manual Thumbnail</span>
+            </button>
           </div>
 
           <!-- Lyrical Panel Wrapper -->
@@ -334,7 +367,15 @@
               <li>Click <strong class="text-accent-cyan">Copy Lyria Prompt</strong>.</li>
               <li>Paste it into Google Gemini's Lyria 3 music tool.</li>
               <li>Generate and download the final song file (MP3 or WAV).</li>
-              <li>Rename the audio file to <code class="bg-slate-950 px-1 py-0.5 rounded text-accent-pink font-semibold font-mono text-[10px]">synthgrid_PROJECTID_anything.mp3</code> OR simply place the downloaded file into the <strong class="text-accent-purple">workspace/hotfolder/</strong>.</li>
+              <li class="flex flex-wrap items-center gap-2">
+                <span>Rename the audio file to</span>
+                <code id="expected-filename-display" class="bg-slate-950 px-1 py-0.5 rounded text-accent-pink font-semibold font-mono text-[10px]">PROJECTID_title.mp3</code>
+                <button id="btn-copy-filename" class="px-2 py-1 rounded-lg bg-slate-800 text-accent-cyan hover:bg-slate-700 font-semibold text-[10px] flex items-center space-x-1">
+                  <i class="fa-regular fa-copy"></i>
+                  <span id="filename-copy-text">Copy Filename</span>
+                </button>
+                <span>or place the downloaded file into the <strong class="text-accent-purple">workspace/hotfolder/</strong>.</span>
+              </li>
             </ol>
           </div>
 
@@ -360,8 +401,16 @@
                 <div>
                   <h5 class="text-sm font-bold text-slate-300">Listening for Audio Track...</h5>
                   <p class="text-xs text-slate-500 mt-1 max-w-[250px] mx-auto leading-relaxed">
-                    Drop your audio inside the hot folder, or download it as <span class="font-mono text-accent-cyan">synthgrid_<span class="active-project-id-placeholder">0</span>.mp3</span>.
+                    Drop your audio inside the hot folder, or download it as <span id="audio-pending-expected-filename" class="font-mono text-accent-cyan">0-song.mp3</span>.
                   </p>
+                </div>
+                <div class="w-full bg-slate-950/40 border border-white/5 rounded-xl p-3 text-left">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Unmatched Files</span>
+                  </div>
+                  <div id="unmatched-files-list" class="space-y-2 text-xs text-slate-400">
+                    <div class="text-[11px] text-slate-600">No quarantined files.</div>
+                  </div>
                 </div>
               </div>
 
@@ -434,6 +483,10 @@
                     <div class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Video Path</div>
                     <div class="text-xs font-mono text-slate-300 truncate" id="video-path-display">workspace/videos/output.mp4</div>
                   </div>
+                  <div class="bg-slate-950/60 p-3 rounded-lg border border-white/5 space-y-1">
+                    <div class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Thumbnail Source</div>
+                    <div class="text-xs font-mono text-slate-300 truncate" id="thumbnail-source-display">unknown</div>
+                  </div>
                   <div class="bg-emerald-950/20 p-3 rounded-lg border border-emerald-500/10 space-y-1">
                     <div class="text-[10px] uppercase font-bold text-emerald-400 tracking-wider">Quality Gate</div>
                     <pre class="text-[11px] text-emerald-100/80 whitespace-pre-wrap max-h-28 overflow-y-auto" id="quality-report-display">Passed</pre>
@@ -454,7 +507,7 @@
                   No error details recorded.
                 </div>
                 <button id="btn-reset-project" class="w-full py-2.5 rounded-lg bg-red-500/10 border border-red-500/20 hover:bg-red-500/20 text-red-400 font-bold text-xs uppercase tracking-wider transition-all">
-                  Reset & Retry Pipeline
+                  Resume Pipeline
                 </button>
               </div>
 
@@ -472,7 +525,8 @@
     const API_URL = 'http://localhost:8000';
     let projects = [];
     let activeProjectId = null;
-    let pollInterval = null;
+    let dashboardPollInterval = null;
+    let lastDashboardRefreshAt = null;
 
     // Elements
     const apiStatusEl = document.getElementById('api-status');
@@ -488,8 +542,16 @@
     const formInitProject = document.getElementById('form-init-project');
     const inputTopicPrompt = document.getElementById('topic_prompt');
     const selectGenre = document.getElementById('genre');
+    const selectLanguage = document.getElementById('language');
     const btnNewProject = document.getElementById('btn-new-project');
     const searchHistory = document.getElementById('search-history');
+    const sidebarUpdatedLabel = document.getElementById('sidebar-updated-label');
+    const thumbnailModePill = document.getElementById('thumbnail-mode-pill');
+    const thumbnailFilenameDisplay = document.getElementById('thumbnail-filename-display');
+    const btnCopyThumbnailName = document.getElementById('btn-copy-thumbnail-name');
+    const thumbnailCopyText = document.getElementById('thumbnail-copy-text');
+    const btnToggleThumbnailMode = document.getElementById('btn-toggle-thumbnail-mode');
+    const thumbnailModeButtonText = document.getElementById('thumbnail-mode-button-text');
     
     // Workspace Elements
     const activeProjectTitle = document.getElementById('active-project-title');
@@ -497,6 +559,11 @@
     const activeProjectIdTag = document.getElementById('active-project-id-tag');
     const lyricsDraftArea = document.getElementById('lyrics-draft-area');
     const lyricsRefinedArea = document.getElementById('lyrics-refined-area');
+    const expectedFilenameDisplay = document.getElementById('expected-filename-display');
+    const btnCopyFilename = document.getElementById('btn-copy-filename');
+    const filenameCopyText = document.getElementById('filename-copy-text');
+    const audioPendingExpectedFilename = document.getElementById('audio-pending-expected-filename');
+    const unmatchedFilesList = document.getElementById('unmatched-files-list');
     const activeIdPlaceholders = document.querySelectorAll('.active-project-id-placeholder');
     
     // Loading indicator overlays
@@ -522,6 +589,7 @@
     const videoPreviewPlayer = document.getElementById('video-preview-player');
     const btnDownloadVideo = document.getElementById('btn-download-video');
     const videoPathDisplay = document.getElementById('video-path-display');
+    const thumbnailSourceDisplay = document.getElementById('thumbnail-source-display');
     const qualityReportDisplay = document.getElementById('quality-report-display');
     const failureStateTitle = document.getElementById('failure-state-title');
     
@@ -564,6 +632,7 @@
         if (res.ok) {
           projects = await res.json();
           renderProjectList(projects);
+          markDashboardRefreshed();
         }
       } catch (err) {
         console.error("Failed to load projects list", err);
@@ -590,6 +659,27 @@
       }
     }
 
+    function setSidebarUpdatedLabel() {
+      if (!sidebarUpdatedLabel) return;
+      if (!lastDashboardRefreshAt) {
+        sidebarUpdatedLabel.innerText = 'Updated just now';
+        return;
+      }
+      const seconds = Math.max(0, Math.floor((Date.now() - lastDashboardRefreshAt) / 1000));
+      if (seconds < 5) {
+        sidebarUpdatedLabel.innerText = 'Updated just now';
+      } else if (seconds < 60) {
+        sidebarUpdatedLabel.innerText = `Updated ${seconds}s ago`;
+      } else {
+        sidebarUpdatedLabel.innerText = `Updated ${Math.floor(seconds / 60)}m ago`;
+      }
+    }
+
+    function markDashboardRefreshed() {
+      lastDashboardRefreshAt = Date.now();
+      setSidebarUpdatedLabel();
+    }
+
     function projectStageLabel(project) {
       const status = project.status || 'ideation';
       const log = project.error_log || '';
@@ -612,6 +702,116 @@
       const manifest = parseJsonSafe(project.background_manifest);
       if (!manifest || !manifest.source || manifest.source === 'gemini') return '';
       return '<span class="text-[9px] px-1.5 py-0.5 rounded border border-amber-500/20 bg-amber-500/10 text-amber-400 font-bold uppercase">Fallback art</span>';
+    }
+
+    function thumbnailSource(project) {
+      const manifest = parseJsonSafe(project.background_manifest);
+      return manifest && manifest.source ? manifest.source : 'not recorded';
+    }
+
+    function workspaceUrlFromPath(pathValue) {
+      if (!pathValue) return '';
+      const normalized = pathValue.replaceAll('\\\\', '/');
+      const marker = '/workspace/';
+      const markerIndex = normalized.toLowerCase().lastIndexOf(marker);
+      if (markerIndex >= 0) {
+        return `${API_URL}/workspace/${normalized.slice(markerIndex + marker.length)}`;
+      }
+      return `${API_URL}/workspace/videos/${normalized.split('/').pop()}`;
+    }
+
+    function setExpectedFilename(project) {
+      const expected = project.expected_audio_filename || `${project.id}-song.mp3`;
+      expectedFilenameDisplay.innerText = expected;
+      audioPendingExpectedFilename.innerText = expected;
+    }
+
+    function setThumbnailMode(project) {
+      const mode = (project.thumbnail_mode || 'gemini').toLowerCase();
+      if (thumbnailModePill) {
+        thumbnailModePill.innerText = mode === 'manual' ? 'Manual' : 'Gemini';
+        thumbnailModePill.className = mode === 'manual'
+          ? 'text-[10px] px-2 py-0.5 rounded border border-amber-500/20 bg-amber-500/10 text-amber-300 font-semibold'
+          : 'text-[10px] px-2 py-0.5 rounded border border-slate-700 bg-slate-900 text-slate-300 font-semibold';
+      }
+      if (thumbnailModeButtonText) {
+        thumbnailModeButtonText.innerText = mode === 'manual' ? 'Use Gemini Thumbnail' : 'Use Manual Thumbnail';
+      }
+      if (thumbnailFilenameDisplay) {
+        thumbnailFilenameDisplay.innerText = 'manual_thumbnail.png';
+      }
+    }
+
+    async function loadUnmatchedFiles() {
+      if (!activeProjectId) return;
+      try {
+        const res = await fetch(`${API_URL}/api/unmatched`);
+        if (!res.ok) return;
+        const files = await res.json();
+        if (!files.length) {
+          unmatchedFilesList.innerHTML = '<div class="text-[11px] text-slate-600">No quarantined files.</div>';
+          return;
+        }
+        unmatchedFilesList.innerHTML = files.map(file => `
+          <div class="flex items-center justify-between gap-2 bg-slate-900/50 border border-white/5 rounded-lg px-2 py-2">
+            <span class="truncate font-mono text-[11px]">${file.original_filename}</span>
+            <button onclick="assignUnmatchedFile(${file.id})" class="text-[10px] px-2 py-1 rounded bg-accent-cyan/10 border border-accent-cyan/20 text-accent-cyan font-semibold">Assign</button>
+          </div>
+        `).join('');
+      } catch (err) {
+        unmatchedFilesList.innerHTML = '<div class="text-[11px] text-red-400">Failed to load quarantine.</div>';
+      }
+    }
+
+    async function applyProjectState(project) {
+      activeProjectTitle.innerText = project.title;
+      activeProjectGenreBadge.innerText = project.genre;
+      activeProjectIdTag.innerText = `ID: ${project.id}`;
+      setExpectedFilename(project);
+      setThumbnailMode(project);
+      activeIdPlaceholders.forEach(el => el.innerText = project.id);
+      lyricsDraftArea.value = project.draft_lyrics || '';
+      lyricsRefinedArea.value = project.lyria_prompt || project.final_lyrics || '';
+      panelSetupEl.classList.add('hidden');
+      panelStudioEl.classList.remove('hidden');
+      updateWatcherDisplayState(project);
+      await loadUnmatchedFiles();
+    }
+
+    async function refreshDashboard() {
+      try {
+        await loadProjects();
+        if (activeProjectId) {
+          const res = await fetch(`${API_URL}/api/projects/${activeProjectId}`);
+          if (res.ok) {
+            const project = await res.json();
+            await applyProjectState(project);
+          }
+        }
+        markDashboardRefreshed();
+      } catch (err) {
+        console.error("Dashboard refresh failed", err);
+      }
+    }
+
+    async function assignUnmatchedFile(unmatchedId) {
+      if (!activeProjectId) return;
+      try {
+        const res = await fetch(`${API_URL}/api/unmatched/${unmatchedId}/assign`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ project_id: activeProjectId })
+        });
+        if (!res.ok) {
+          const errData = await res.json();
+          alert("Assign failed: " + (errData.detail || "Unknown error"));
+          return;
+        }
+        await loadUnmatchedFiles();
+        await selectProject(activeProjectId);
+      } catch (err) {
+        alert("Assign error: " + err);
+      }
     }
 
     // Render projects list in sidebar
@@ -669,64 +869,10 @@
         const res = await fetch(`${API_URL}/api/projects/${projectId}`);
         if (!res.ok) return;
         const project = await res.json();
-        
-        // Populate fields
-        activeProjectTitle.innerText = project.title;
-        activeProjectGenreBadge.innerText = project.genre;
-        activeProjectIdTag.innerText = `ID: ${project.id}`;
-        
-        activeIdPlaceholders.forEach(el => el.innerText = project.id);
-        
-        lyricsDraftArea.value = project.draft_lyrics || '';
-        lyricsRefinedArea.value = project.lyria_prompt || project.final_lyrics || '';
-        
-        // Hide setups panel and show studio panel
-        panelSetupEl.classList.add('hidden');
-        panelStudioEl.classList.remove('hidden');
-        
-        // Update Video watcher engine step states
-        updateWatcherDisplayState(project);
-        
-        // Start Polling project details if in audio_pending or video_processing status
-        startStatusPolling(project);
+        await applyProjectState(project);
         
       } catch (err) {
         console.error("Error loading project details", err);
-      }
-    }
-
-    // Start Polling project details if needed
-    function startStatusPolling(project) {
-      if (pollInterval) clearInterval(pollInterval);
-      
-      if (project.status === 'audio_pending' || project.status === 'video_processing' || project.status === 'quality_review' || project.status.includes('generating') || project.status.includes('refining')) {
-        pollInterval = setInterval(async () => {
-          try {
-            const res = await fetch(`${API_URL}/api/projects/${project.id}`);
-            if (!res.ok) return;
-            const updated = await res.json();
-            
-            // Check if active project changed in between
-            if (activeProjectId !== updated.id) {
-              clearInterval(pollInterval);
-              return;
-            }
-            
-            // Update workspace fields if changed
-            if (updated.status !== project.status || updated.error_log !== project.error_log || updated.video_file_path !== project.video_file_path) {
-              updateWatcherDisplayState(updated);
-              loadProjects(); // reload list for badge updates
-              
-              // If status stabilizes, stop polling
-              if (updated.status === 'completed' || updated.status === 'failed' || updated.status === 'needs_review' || updated.status === 'drafted' || updated.status === 'ideation') {
-                clearInterval(pollInterval);
-              }
-            }
-            project = updated;
-          } catch (e) {
-            console.error("Polling error", e);
-          }
-        }, 2000);
       }
     }
 
@@ -740,9 +886,11 @@
       
       // Update placeholders
       activeIdPlaceholders.forEach(el => el.innerText = project.id);
+      setExpectedFilename(project);
       
       if (project.status === 'audio_pending') {
         stateAudioPending.classList.remove('hidden');
+        loadUnmatchedFiles();
       } else if (project.status === 'video_processing' || project.status === 'quality_review') {
         stateVideoProcessing.classList.remove('hidden');
         audioFilenameDisplay.innerText = project.audio_file_path ? project.audio_file_path.split(/[\\/]/).pop() : 'Loading audio track...';
@@ -753,8 +901,7 @@
         stateCompleted.classList.remove('hidden');
         
         // Set up video preview player source
-        const filename = project.video_file_path.split(/[\\/]/).pop();
-        const videoSrc = `${API_URL}/workspace/videos/${filename}`;
+        const videoSrc = workspaceUrlFromPath(project.video_file_path);
         
         // Only load source if different to avoid restarting player
         if (videoPreviewPlayer.src !== videoSrc) {
@@ -764,6 +911,7 @@
         
         btnDownloadVideo.href = videoSrc;
         videoPathDisplay.innerText = project.video_file_path;
+        thumbnailSourceDisplay.innerText = thumbnailSource(project);
         qualityReportDisplay.innerText = project.quality_gate_report || 'Passed';
       } else if (project.status === 'failed') {
         stateFailed.classList.remove('hidden');
@@ -836,13 +984,14 @@
       
       const topic = inputTopicPrompt.value.trim();
       const genre = selectGenre.value;
+      const language = selectLanguage.value;
       if (!topic) return;
       
       try {
         const res = await fetch(`${API_URL}/api/projects`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ topic_prompt: topic, genre })
+          body: JSON.stringify({ topic_prompt: topic, genre, language })
         });
         
         if (res.ok) {
@@ -865,6 +1014,17 @@
       panelStudioEl.classList.add('hidden');
     });
 
+    btnCopyFilename.addEventListener('click', () => {
+      const text = expectedFilenameDisplay.innerText.trim();
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        filenameCopyText.innerText = 'Copied!';
+        setTimeout(() => {
+          filenameCopyText.innerText = 'Copy Filename';
+        }, 1800);
+      }).catch(err => alert("Failed to copy filename: " + err));
+    });
+
     // Generate full agent chain: draft, refine, metadata
     btnDraft.addEventListener('click', async () => {
       if (!activeProjectId) return;
@@ -883,12 +1043,15 @@
           lyricsDraftArea.value = data.draft_lyrics;
           lyricsRefinedArea.value = data.lyria_prompt || data.final_lyrics || '';
           activeProjectTitle.innerText = data.title || activeProjectTitle.innerText;
+          if (data.expected_audio_filename) {
+            expectedFilenameDisplay.innerText = data.expected_audio_filename;
+            audioPendingExpectedFilename.innerText = data.expected_audio_filename;
+          }
           await loadProjects();
           const projRes = await fetch(`${API_URL}/api/projects/${activeProjectId}`);
           if (projRes.ok) {
             const project = await projRes.json();
             updateWatcherDisplayState(project);
-            startStatusPolling(project);
           }
         } else {
           const errData = await res.json();
@@ -953,7 +1116,6 @@
           if (updatedProjRes.ok) {
             const proj = await updatedProjRes.json();
             updateWatcherDisplayState(proj);
-            startStatusPolling(proj);
           }
         } else {
           const errData = await res.json();
@@ -1007,10 +1169,10 @@
     // Reset and retry project pipeline
     async function handleReset() {
       if (!activeProjectId) return;
-      if (!confirm("Are you sure you want to reset this pipeline and clear previous media paths?")) return;
+      if (!confirm("Resume this project from the last working state? Existing media artifacts will be preserved.")) return;
       
       try {
-        const res = await fetch(`${API_URL}/api/projects/${activeProjectId}/reset`, {
+        const res = await fetch(`${API_URL}/api/projects/${activeProjectId}/resume`, {
           method: 'POST'
         });
         if (res.ok) {
@@ -1024,20 +1186,56 @@
     
     btnResetProject.addEventListener('click', handleReset);
 
+    btnCopyThumbnailName.addEventListener('click', () => {
+      const text = thumbnailFilenameDisplay.innerText.trim();
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        thumbnailCopyText.innerText = 'Copied!';
+        setTimeout(() => {
+          thumbnailCopyText.innerText = 'Copy Name';
+        }, 1800);
+      }).catch(err => alert("Failed to copy thumbnail name: " + err));
+    });
+
+    btnToggleThumbnailMode.addEventListener('click', async () => {
+      if (!activeProjectId) return;
+      const currentMode = (document.getElementById('thumbnail-mode-pill').innerText || 'Gemini').toLowerCase();
+      const nextMode = currentMode === 'manual' ? 'gemini' : 'manual';
+      try {
+        const res = await fetch(`${API_URL}/api/projects/${activeProjectId}/thumbnail-mode`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ thumbnail_mode: nextMode })
+        });
+        if (!res.ok) {
+          const errData = await res.json();
+          alert("Thumbnail mode update failed: " + (errData.detail || "Unknown error"));
+          return;
+        }
+        const project = await res.json();
+        setThumbnailMode(project);
+        await loadProjects();
+      } catch (err) {
+        alert("Thumbnail mode error: " + err);
+      }
+    });
+
     // Initializer
     async function init() {
       const isOnline = await checkBackendHealth();
       if (isOnline) {
-        await loadProjects();
+        await refreshDashboard();
       }
+
+      if (dashboardPollInterval) clearInterval(dashboardPollInterval);
+      dashboardPollInterval = setInterval(refreshDashboard, 3500);
       
       // Auto reconnect loop
       setInterval(async () => {
         const wasOffline = backendWarningEl.classList.contains('hidden') === false;
         const status = await checkBackendHealth();
         if (status && wasOffline) {
-          await loadProjects();
-          if (activeProjectId) selectProject(activeProjectId);
+          await refreshDashboard();
         }
       }, 5000);
     }

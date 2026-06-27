@@ -67,6 +67,7 @@ def run_test():
     print(f"Audio Path: {updated_project['audio_file_path']}")
     print(f"Video Path: {updated_project['video_file_path']}")
     print(f"Error Log: {updated_project['error_log']}")
+    assert updated_project["audio_file_path"], "audio_file_path must survive downstream failures"
     
     # Clean up temp files if still existing
     if os.path.exists(temp_audio_path):
